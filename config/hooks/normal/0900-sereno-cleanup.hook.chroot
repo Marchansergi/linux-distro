@@ -1,6 +1,17 @@
 #!/bin/sh
 # Limpieza final para que la imagen sea lo más pequeña y limpia posible.
 set -e
+
+# Firmware exclusivo de servidores y centros de datos (tarjetas de red
+# SmartNIC, conmutadores, GPU NVIDIA Tesla). Ningún PC de escritorio o portátil
+# lo usa y ocupa más de 250 MB.
+for p in firmware-netronome firmware-marvell-prestera firmware-qlogic firmware-myricom \
+         firmware-nvidia-tesla-535-gsp firmware-nvidia-tesla-550-gsp firmware-nvidia-tesla-gsp; do
+	if dpkg -s "$p" >/dev/null 2>&1; then
+		apt-get -y purge "$p"
+	fi
+done
+
 apt-get -y autoremove --purge || true
 apt-get clean
 rm -rf /var/lib/apt/lists/* /var/cache/apt/*.bin /tmp/* /var/tmp/*
