@@ -11,10 +11,16 @@ set -eu
 cd "$(dirname "$0")"
 ROOT="$(pwd)"
 
+# Borra restos de compilaciones anteriores. Conserva cache/ (paquetes ya
+# descargados) salvo que se pida --clean.
 clean() {
-	lb clean --purge >/dev/null 2>&1 || true
-	rm -rf cache chroot binary .build local build.log *.iso *.contents *.files *.packages
+	lb clean >/dev/null 2>&1 || true
+	rm -rf chroot binary .build local build.log *.iso *.contents *.files *.packages
 	rm -f config/binary config/bootstrap config/chroot config/common config/source
+	if [ "${1:-}" = "all" ]; then
+		lb clean --purge >/dev/null 2>&1 || true
+		rm -rf cache out
+	fi
 }
 
 native() {
@@ -43,7 +49,7 @@ native() {
 
 case "${1:-}" in
 	--native) native ;;
-	--clean)  clean ;;
+	--clean)  clean all ;;
 	"")
 		if command -v docker >/dev/null 2>&1; then
 			docker build -t sereno-builder .
