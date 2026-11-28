@@ -1,0 +1,30 @@
+#!/bin/sh
+# Identidad del sistema. Se usa dpkg-divert para que una actualización de
+# base-files no sobrescriba la identidad de Sereno.
+set -e
+
+if [ ! -e /usr/lib/os-release.debian ]; then
+	dpkg-divert --local --rename --divert /usr/lib/os-release.debian --add /usr/lib/os-release
+fi
+
+cat > /usr/lib/os-release <<'OSR'
+PRETTY_NAME="Sereno Linux 13"
+NAME="Sereno Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13
+ID=sereno
+ID_LIKE=debian
+LOGO=sereno-logo
+HOME_URL="https://github.com/marchansergi/linux-distro"
+SUPPORT_URL="https://github.com/marchansergi/linux-distro/issues"
+BUG_REPORT_URL="https://github.com/marchansergi/linux-distro/issues"
+OSR
+ln -sf ../usr/lib/os-release /etc/os-release
+
+cat > /etc/issue <<'ISS'
+Sereno Linux 13 \n \l
+
+ISS
+echo "Sereno Linux 13" > /etc/issue.net

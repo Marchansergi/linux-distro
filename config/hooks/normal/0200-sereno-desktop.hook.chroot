@@ -1,0 +1,25 @@
+#!/bin/sh
+# Ajustes del escritorio: esquemas, tema de arranque, Flathub, servicios.
+set -e
+
+glib-compile-schemas /usr/share/glib-2.0/schemas
+
+# Pantalla de arranque gráfica (logo del fabricante + animación)
+if command -v plymouth-set-default-theme >/dev/null 2>&1; then
+	plymouth-set-default-theme bgrt || plymouth-set-default-theme spinner || true
+fi
+
+# Repositorio Flathub (se añade sin red: la clave GPG va dentro del fichero)
+if command -v flatpak >/dev/null 2>&1; then
+	flatpak remote-add --system --if-not-exists flathub /usr/share/sereno/flathub.flatpakrepo || true
+fi
+
+# Iconos
+gtk-update-icon-cache -f -q /usr/share/icons/hicolor 2>/dev/null || true
+
+# Servicios
+systemctl enable NetworkManager.service 2>/dev/null || true
+systemctl enable bluetooth.service 2>/dev/null || true
+systemctl enable zramswap.service 2>/dev/null || true
+systemctl enable lightdm.service 2>/dev/null || true
+systemctl set-default graphical.target

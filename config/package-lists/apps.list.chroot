@@ -1,0 +1,28 @@
+# Aplicaciones de uso diario
+firefox-esr
+firefox-esr-l10n-es-es
+libreoffice-writer
+libreoffice-calc
+libreoffice-impress
+libreoffice-gtk3
+libreoffice-l10n-es
+libreoffice-help-es
+hunspell-es
+vlc
+eog
+evince
+file-roller
+gnome-calculator
+gnome-terminal
+gnome-text-editor
+gnome-disk-utility
+gnome-system-monitor
+gnome-screenshot
+gparted
+timeshift
+
+# Tienda de software (paquetes Debian + Flatpak)
+gnome-software
+gnome-software-plugin-flatpak
+flatpak
+synaptic

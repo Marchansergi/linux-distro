@@ -1,0 +1,23 @@
+#!/bin/sh
+# Adapta el instalador Calamares de Debian a Sereno Linux.
+set -e
+
+CAL=/etc/calamares
+[ -d "$CAL" ] || exit 0
+
+sed -i 's/^branding: .*/branding: sereno/' "$CAL/settings.conf"
+
+# Instalador en el escritorio y en el menú con el nombre correcto
+for f in /usr/share/applications/calamares-install-debian.desktop; do
+	[ -f "$f" ] || continue
+	sed -i -e 's/^Name=.*/Name=Instalar Sereno Linux/' \
+	       -e 's/^Name\[\([^]]*\)\]=.*/Name[\1]=Instalar Sereno Linux/' \
+	       -e 's/^GenericName=.*/GenericName=Instalador del sistema/' \
+	       -e 's/^GenericName\[\([^]]*\)\]=.*/GenericName[\1]=Instalador del sistema/' \
+	       -e 's/^Comment=.*/Comment=Instala Sereno Linux en este equipo/' \
+	       -e 's/^Comment\[\([^]]*\)\]=.*/Comment[\1]=Instala Sereno Linux en este equipo/' \
+	       -e 's/^Icon=.*/Icon=sereno-logo/' "$f"
+done
+
+# Las configuraciones de módulos propias de Sereno están en /etc/calamares/modules
+# (bootloader.conf y packages.conf) y se copian desde includes.chroot.

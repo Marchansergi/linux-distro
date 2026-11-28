@@ -1,0 +1,22 @@
+# Artefactos de live-build
+/cache/
+/chroot/
+/binary/
+/local/
+/.build/
+/build.log
+/*.iso
+/*.contents
+/*.files
+/*.packages
+/*.sha256
+/*.zsync
+/chroot.files
+/chroot.packages.*
+/binary.modified_timestamps
+/config/binary
+/config/bootstrap
+/config/chroot
+/config/common
+/config/source
+/out/

@@ -1,0 +1,41 @@
+---
+componentName:  sereno
+
+welcomeStyleCalamares: true
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 900px,620px
+windowPlacement: center
+
+strings:
+    productName:         Sereno Linux
+    shortProductName:    Sereno
+    version:             13
+    shortVersion:        13
+    versionedName:       Sereno Linux 13
+    shortVersionedName:  Sereno 13
+    # El menú de GRUB y el directorio EFI deben seguir siendo "Debian"
+    # para que el arranque con Secure Boot (shim firmado) funcione.
+    bootloaderEntryName: Debian
+    productUrl:          https://github.com/marchansergi/linux-distro
+    supportUrl:          https://github.com/marchansergi/linux-distro/issues
+    knownIssuesUrl:      https://github.com/marchansergi/linux-distro/issues
+    releaseNotesUrl:     https://www.debian.org/releases/trixie/releasenotes
+    donateUrl:           https://www.debian.org/donations
+
+sidebar: widget
+navigation: widget
+
+images:
+    productLogo:         "logo.png"
+    productIcon:         "logo.png"
+    productWelcome:      "welcome.png"
+
+slideshow:               "show.qml"
+slideshowAPI: 2
+
+style:
+   SidebarBackground:        "#12203a"
+   SidebarText:              "#FFFFFF"
+   SidebarTextCurrent:       "#FFFFFF"
+   SidebarBackgroundCurrent: "#2a6f8f"

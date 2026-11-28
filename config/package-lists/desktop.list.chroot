@@ -1,0 +1,25 @@
+# Escritorio Cinnamon + servidor gráfico Xorg + gestor de sesión LightDM
+cinnamon-core
+cinnamon-l10n
+nemo-fileroller
+lightdm
+slick-greeter
+lightdm-settings
+xorg
+xserver-xorg-video-all
+xserver-xorg-input-all
+mesa-utils
+mesa-vulkan-drivers
+xdg-user-dirs-gtk
+gnome-keyring
+plymouth
+plymouth-themes
+
+# Aspecto
+arc-theme
+papirus-icon-theme
+mint-y-icons
+fonts-noto-core
+fonts-noto-color-emoji
+fonts-liberation2
+fonts-dejavu

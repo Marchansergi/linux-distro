@@ -1,0 +1,26 @@
+#!/bin/sh
+# Traduce y marca el menú de arranque de la ISO (GRUB para UEFI, isolinux para BIOS).
+set -e
+
+for f in boot/grub/grub.cfg isolinux/live.cfg isolinux/menu.cfg; do
+	[ -f "$f" ] || continue
+	sed -i \
+		-e 's/Live system (\([a-z0-9-]*\) fail-safe mode)/Sereno Linux - modo seguro (gráficos básicos)/' \
+		-e 's/Live system (\([a-z0-9-]*\))/Iniciar Sereno Linux/' \
+		-e 's/Live system, kernel \([^ ]*\) (fail-safe mode)/Sereno Linux, kernel \1 (modo seguro)/' \
+		-e 's/Live system, kernel \([^"]*\)/Sereno Linux, kernel \1/' \
+		-e "s/'Utilities\.\.\.'/'Utilidades...'/" \
+		-e 's/"UEFI Firmware Settings"/"Configuración del firmware UEFI"/' \
+		-e 's/"Verify integrity of the boot medium"/"Verificar la integridad del medio"/' \
+		-e 's/menu title Boot menu/menu title Sereno Linux/' \
+		-e 's/menu label ^Utilities/menu label ^Utilidades/' \
+		-e 's/menu label ^Back\.\./menu label ^Volver/' \
+		"$f"
+done
+
+if [ -f boot/grub/live-theme/theme.txt ]; then
+	sed -i 's/^title-text: .*/title-text: ""/' boot/grub/live-theme/theme.txt
+fi
+if [ -f isolinux/stdmenu.cfg ]; then
+	sed -i 's/^menu tabmsg .*/menu tabmsg Pulsa INTRO para arrancar o TAB para editar/' isolinux/stdmenu.cfg
+fi

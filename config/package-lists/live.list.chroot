@@ -1,0 +1,6 @@
+# Sólo en el sistema live: arranque live + instalador gráfico
+live-boot
+live-config
+live-config-systemd
+calamares
+calamares-settings-debian

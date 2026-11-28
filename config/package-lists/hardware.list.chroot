@@ -1,0 +1,21 @@
+# Firmware y microcódigo para el máximo de hardware real
+firmware-linux
+firmware-linux-nonfree
+firmware-misc-nonfree
+firmware-amd-graphics
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-brcm80211
+firmware-mediatek
+firmware-libertas
+firmware-intel-sound
+firmware-sof-signed
+intel-microcode
+amd64-microcode
+
+# Integración con máquinas virtuales (QEMU/KVM, VirtualBox, VMware, Hyper-V)
+spice-vdagent
+qemu-guest-agent
+open-vm-tools-desktop
+hyperv-daemons

@@ -1,0 +1,9 @@
+#!/bin/sh
+# Limpieza final para que la imagen sea lo más pequeña y limpia posible.
+set -e
+apt-get -y autoremove --purge || true
+apt-get clean
+rm -rf /var/lib/apt/lists/* /var/cache/apt/*.bin /tmp/* /var/tmp/*
+rm -f /var/log/*.log /var/log/apt/* 2>/dev/null || true
+: > /etc/machine-id
+rm -f /var/lib/dbus/machine-id

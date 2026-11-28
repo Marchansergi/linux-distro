@@ -1,0 +1,4 @@
+# Swap comprimido en RAM: mejora mucho los equipos con poca memoria.
+ALGO=zstd
+PERCENT=50
+PRIORITY=100
