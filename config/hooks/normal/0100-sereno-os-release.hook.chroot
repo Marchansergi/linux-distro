@@ -4,7 +4,7 @@
 set -e
 
 if [ ! -e /usr/lib/os-release.debian ]; then
-	dpkg-divert --local --rename --divert /usr/lib/os-release.debian --add /usr/lib/os-release
+	dpkg-divert --local --no-rename --divert /usr/lib/os-release.debian --add /usr/lib/os-release
 fi
 
 cat > /usr/lib/os-release <<'OSR'
