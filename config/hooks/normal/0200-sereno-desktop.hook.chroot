@@ -4,9 +4,15 @@ set -e
 
 glib-compile-schemas /usr/share/glib-2.0/schemas
 
-# Pantalla de arranque gráfica (logo del fabricante + animación)
-if command -v plymouth-set-default-theme >/dev/null 2>&1; then
-	plymouth-set-default-theme bgrt || plymouth-set-default-theme spinner || true
+# Pantalla de arranque gráfica de Sereno: reutiliza la animación del tema
+# "spinner" de Debian y añade el logo de Sereno como marca de agua.
+if [ -d /usr/share/plymouth/themes/spinner ] && [ -d /usr/share/plymouth/themes/sereno ]; then
+	for f in /usr/share/plymouth/themes/spinner/*.png; do
+		b="$(basename "$f")"
+		[ "$b" = "watermark.png" ] && continue
+		cp -n "$f" /usr/share/plymouth/themes/sereno/
+	done
+	plymouth-set-default-theme sereno
 fi
 
 # Repositorio Flathub (se añade sin red: la clave GPG va dentro del fichero)
@@ -16,6 +22,12 @@ fi
 
 # Iconos
 gtk-update-icon-cache -f -q /usr/share/icons/hicolor 2>/dev/null || true
+
+# El icono del instalador lo crea sereno-live-setup (el script de Debian se
+# ejecuta antes de que exista ~/Escritorio y lo deja en ~/Desktop).
+if [ -f /etc/xdg/autostart/calamares-desktop-icon.desktop ]; then
+	echo "Hidden=true" >> /etc/xdg/autostart/calamares-desktop-icon.desktop
+fi
 
 # Servicios
 systemctl enable NetworkManager.service 2>/dev/null || true

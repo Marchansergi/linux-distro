@@ -1,0 +1,7 @@
+{
+    "__md5__": "sereno-defaults",
+    "menu-custom": {"type": "switch", "default": false, "value": true},
+    "menu-icon": {"type": "iconfilechooser", "default": "cinnamon-symbolic", "value": "/usr/share/icons/hicolor/scalable/apps/sereno-logo.svg"},
+    "menu-icon-size": {"type": "spinbutton", "default": 32, "value": 30},
+    "menu-label": {"type": "entry", "default": "Menu", "value": ""}
+}

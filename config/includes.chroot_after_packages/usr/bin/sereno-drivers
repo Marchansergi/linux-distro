@@ -1,0 +1,35 @@
+#!/bin/sh
+# Instala el driver propietario de NVIDIA (Debian "non-free").
+# Se ejecuta con privilegios desde la app de Bienvenida, dentro de una terminal
+# para que el usuario vea el progreso.
+set -e
+
+if [ "$(id -u)" -ne 0 ]; then
+	exec pkexec "$0" "$@"
+fi
+
+if ! lspci -nn | grep -Eiq '(VGA|3D|Display).*\[10de:'; then
+	echo "No se ha detectado ninguna tarjeta gráfica NVIDIA."
+	echo "Tu equipo ya usa los drivers libres adecuados: no hace falta hacer nada."
+	exit 0
+fi
+
+echo "Tarjeta NVIDIA detectada:"
+lspci -nn | grep -Ei '(VGA|3D|Display).*\[10de:' | sed 's/^/  /'
+echo
+
+# Activar las secciones contrib y non-free (el driver de NVIDIA está en non-free)
+LIST=/etc/apt/sources.list
+if [ -f "$LIST" ] && grep -Eq '^deb .*debian' "$LIST"; then
+	sed -i -E '/^deb(-src)? .*debian/{/ non-free( |$)/! s/ main( |$)/ main contrib non-free\1/}' "$LIST"
+fi
+for f in /etc/apt/sources.list.d/*.sources; do
+	[ -f "$f" ] || continue
+	sed -i -E '/^Components:/{/ non-free( |$)/! s/$/ contrib non-free/}' "$f"
+done
+
+apt-get update
+DEBIAN_FRONTEND=noninteractive apt-get install -y linux-headers-amd64 nvidia-driver firmware-misc-nonfree
+
+echo
+echo "Driver instalado. Reinicia el equipo para empezar a usarlo."

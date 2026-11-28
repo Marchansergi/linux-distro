@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Bienvenida de Sereno Linux
+Exec=sereno-welcome --autostart
+Icon=sereno-logo
+NoDisplay=true
+OnlyShowIn=X-Cinnamon;
+X-GNOME-Autostart-Delay=4

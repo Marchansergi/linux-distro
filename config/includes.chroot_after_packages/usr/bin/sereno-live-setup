@@ -1,0 +1,16 @@
+#!/bin/sh
+# Prepara el escritorio de la sesión en vivo: crea las carpetas de usuario en
+# el idioma correcto y pone el icono "Instalar Sereno Linux" en el escritorio.
+grep -qw 'boot=live' /proc/cmdline || exit 0
+
+xdg-user-dirs-update
+DESKTOP="$(xdg-user-dir DESKTOP)"
+mkdir -p "$DESKTOP"
+SRC=/usr/share/applications/calamares-install-debian.desktop
+DST="$DESKTOP/instalar-sereno.desktop"
+[ -f "$SRC" ] || exit 0
+cp "$SRC" "$DST"
+chmod +x "$DST"
+# Nemo pide confirmación para lanzadores "no confiables"; este lo es.
+gio set "$DST" metadata::trusted true 2>/dev/null || true
+exit 0

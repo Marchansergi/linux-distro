@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Preparar sesión en vivo de Sereno
+Exec=sereno-live-setup
+NoDisplay=true
+OnlyShowIn=X-Cinnamon;
+X-GNOME-Autostart-Phase=Applications

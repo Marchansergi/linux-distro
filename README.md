@@ -3,7 +3,7 @@
 Distribución de escritorio basada en **Debian 13 "trixie"**, pensada para que
 cualquiera la pueda usar sin conocimientos técnicos.
 
-![Fondo de Sereno Linux](assets/sereno-wallpaper-1080.jpg)
+![Fondo de Sereno Linux](assets/sereno-noche-1080.jpg)
 
 ## Qué incluye
 
@@ -14,7 +14,11 @@ cualquiera la pueda usar sin conocimientos técnicos.
 | Escritorio | Cinnamon | Se parece a Windows: barra inferior, menú de inicio y bandeja. No hay que aprender nada |
 | Inicio de sesión | LightDM + Slick Greeter | Ligero y fiable |
 | Instalador | Calamares (gráfico) | Instalación en pocos clics, con cifrado de disco opcional |
+| Aspecto | Tema Orchis (oscuro o claro), iconos Papirus, cursor Bibata, fuente Inter, 3 fondos propios | Moderno, con esquinas redondeadas, y todo sale de los repositorios de Debian, así que se actualiza solo |
+| Bienvenida | App propia: instalar, actualizar, drivers, copias de seguridad, cambiar entre oscuro y claro | Lo que hace la pantalla de bienvenida de Linux Mint |
+| Drivers | `sereno-drivers`: detecta NVIDIA e instala el driver propietario | El equivalente sencillo al gestor de drivers de Mint/Ubuntu |
 | Aplicaciones | Firefox ESR, LibreOffice, VLC, visor de imágenes y de PDF, calculadora, terminal, GParted, Timeshift | Lo básico para el día a día |
+| Multimedia | FFmpeg y GStreamer completos (good, bad, ugly, libav) | Reproduce cualquier formato de vídeo y audio |
 | Software extra | GNOME Software + Flathub + Synaptic | Una tienda de aplicaciones gráfica |
 | Idioma | Español (España) por defecto | Se puede cambiar en el instalador |
 
@@ -38,9 +42,9 @@ cualquiera la pueda usar sin conocimientos técnicos.
 
 - **Solo x86-64 (amd64).** No arranca en ARM: ni Raspberry Pi ni Mac con chip
   Apple. Una versión para arm64 sería otra compilación distinta.
-- **NVIDIA**: se usa el driver libre `nouveau`. Para jugar o usar CUDA hay que
-  instalar el driver propietario después (`nvidia-driver`, del repositorio
-  `non-free`).
+- **NVIDIA**: por defecto se usa el driver libre `nouveau`. El propietario se
+  instala con un clic desde la Bienvenida ("Drivers de la tarjeta gráfica"),
+  con conexión a Internet.
 - **VirtualBox**: el portapapeles compartido y las carpetas compartidas
   necesitan las *Guest Additions* de Oracle, que Debian no distribuye.
 - **Menú de GRUB del sistema instalado**: pone "Debian GNU/Linux" y no "Sereno".

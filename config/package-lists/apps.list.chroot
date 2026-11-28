@@ -9,6 +9,14 @@ libreoffice-l10n-es
 libreoffice-help-es
 hunspell-es
 vlc
+
+# Códecs multimedia (vídeo y audio en cualquier formato)
+ffmpeg
+gstreamer1.0-plugins-good
+gstreamer1.0-plugins-bad
+gstreamer1.0-plugins-ugly
+gstreamer1.0-libav
+
 eog
 evince
 file-roller
@@ -26,3 +34,9 @@ gnome-software
 gnome-software-plugin-flatpak
 flatpak
 synaptic
+
+# Herramientas propias de Sereno (bienvenida y drivers)
+python3-gi
+gir1.2-gtk-3.0
+pciutils
+package-update-indicator
