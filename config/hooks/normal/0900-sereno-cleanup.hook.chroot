@@ -13,6 +13,9 @@ for p in firmware-netronome firmware-marvell-prestera firmware-qlogic firmware-m
 done
 
 apt-get -y autoremove --purge || true
+
+# Carpetas vacías que deja la exclusión de variantes de Bibata (dpkg.cfg.d)
+find /usr/share/icons -maxdepth 1 -name 'Bibata-*' -type d -empty -delete
 apt-get clean
 rm -rf /var/lib/apt/lists/* /var/cache/apt/*.bin /tmp/* /var/tmp/*
 rm -f /var/log/*.log /var/log/apt/* 2>/dev/null || true
