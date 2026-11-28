@@ -65,7 +65,11 @@ def has_nvidia():
 class Welcome(Gtk.Window):
     def __init__(self):
         super().__init__(title="Bienvenido a Sereno Linux")
-        self.set_default_size(860, 640)
+        screen = Gdk.Screen.get_default()
+        height = 640
+        if screen is not None:
+            height = max(480, min(640, screen.get_height() - 120))
+        self.set_default_size(860, height)
         self.set_position(Gtk.WindowPosition.CENTER)
         self.set_icon_name("sereno-logo")
 

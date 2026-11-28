@@ -31,6 +31,13 @@ fi
 # Iconos
 gtk-update-icon-cache -f -q /usr/share/icons/hicolor 2>/dev/null || true
 
+# GNOME Software se queda residente (~225 MB de RAM) solo para avisar de
+# actualizaciones; ese aviso ya lo da package-update-indicator (~70 MB).
+# La tienda sigue funcionando igual al abrirla.
+if [ -f /etc/xdg/autostart/org.gnome.Software.desktop ]; then
+	echo "Hidden=true" >> /etc/xdg/autostart/org.gnome.Software.desktop
+fi
+
 # El icono del instalador lo crea sereno-live-setup (el script de Debian se
 # ejecuta antes de que exista ~/Escritorio y lo deja en ~/Desktop).
 if [ -f /etc/xdg/autostart/calamares-desktop-icon.desktop ]; then
