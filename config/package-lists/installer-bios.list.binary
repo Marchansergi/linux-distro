@@ -1,0 +1,4 @@
+# Repositorio interno de la ISO (pool/): el instalador Calamares instala estos
+# paquetes sin Internet. BIOS y UEFI van en listas separadas porque grub-pc y
+# grub-efi-amd64 se excluyen mutuamente y live-build resuelve cada lista aparte.
+grub-pc

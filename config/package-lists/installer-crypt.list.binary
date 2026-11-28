@@ -1,0 +1,4 @@
+# Instalación con el disco cifrado (LUKS)
+cryptsetup
+cryptsetup-initramfs
+keyutils

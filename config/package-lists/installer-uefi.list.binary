@@ -1,0 +1,5 @@
+# Arranque UEFI con Secure Boot (shim y GRUB firmados por Debian)
+grub-efi
+grub-efi-amd64
+grub-efi-amd64-signed
+shim-signed
