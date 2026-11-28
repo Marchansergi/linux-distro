@@ -12,6 +12,14 @@ if [ -d /usr/share/plymouth/themes/spinner ] && [ -d /usr/share/plymouth/themes/
 		[ "$b" = "watermark.png" ] && continue
 		cp -n "$f" /usr/share/plymouth/themes/sereno/
 	done
+	# El hook de initramfs de Plymouth en Debian sustituye la marca de agua de
+	# cualquier tema "two-step" por este logo de Debian. Se desvía con
+	# dpkg-divert para que use el de Sereno (y siga así tras actualizar desktop-base).
+	LOGO=/usr/share/desktop-base/debian-logos/logo-text-version-64.png
+	if [ ! -e "$LOGO.debian" ]; then
+		dpkg-divert --local --rename --divert "$LOGO.debian" --add "$LOGO"
+	fi
+	cp /usr/share/plymouth/themes/sereno/watermark.png "$LOGO"
 	plymouth-set-default-theme sereno
 fi
 
