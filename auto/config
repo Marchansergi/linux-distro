@@ -34,7 +34,7 @@ lb config noauto \
 	--hdd-label "SERENO" \
 	--checksums sha256 \
 	--compression xz \
-	--chroot-squashfs-compression-type zstd \
+	--chroot-squashfs-compression-type xz \
 	--zsync false \
 	--memtest none \
 	--win32-loader false \
