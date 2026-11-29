@@ -21,3 +21,14 @@ done
 
 # Las configuraciones de módulos propias de Sereno están en /etc/calamares/modules
 # (bootloader.conf y packages.conf) y se copian desde includes.chroot.
+
+# Instalación sin Internet: durante la instalación apt debe usar SOLO el
+# repositorio de la ISO. Si no, prefiere deb.debian.org (está antes en
+# sources.list) y, con red lenta o cortada, el paso de GRUB/shim falla.
+# sources-final reescribe sources.list al terminar, así que vaciarlo aquí es seguro.
+H=/usr/share/calamares/helpers/calamares-sources-media
+if [ -f "$H" ]; then
+	grep -q 'rm -f $CHROOT/etc/apt/sources.list.d/base.list' "$H"
+	sed -i 's|^rm -f $CHROOT/etc/apt/sources.list.d/base.list$|&\n: > $CHROOT/etc/apt/sources.list|' "$H"
+	grep -q '^: > $CHROOT/etc/apt/sources.list$' "$H"
+fi

@@ -3,6 +3,10 @@
 # el idioma correcto y pone el icono "Instalar Sereno Linux" en el escritorio.
 grep -qw 'boot=live' /proc/cmdline || exit 0
 
+# En vivo no tiene sentido bloquear la pantalla (la contraseña es "live").
+gsettings set org.cinnamon.desktop.screensaver lock-enabled false 2>/dev/null || true
+gsettings set org.cinnamon.desktop.session idle-delay 0 2>/dev/null || true
+
 xdg-user-dirs-update
 DESKTOP="$(xdg-user-dir DESKTOP)"
 mkdir -p "$DESKTOP"
