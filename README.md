@@ -54,6 +54,11 @@ cualquiera la pueda usar sin conocimientos técnicos.
 - Un equipo con hardware muy nuevo puede necesitar un kernel más reciente
   (`linux-image-amd64` de `trixie-backports`).
 
+## Comparación con Linux Mint
+
+En [docs/COMPARACION.md](docs/COMPARACION.md) está la comparación con LMDE 7
+en la misma máquina virtual, incluido lo que Mint hace mejor.
+
 ## Requisitos
 
 - CPU x86-64 de 64 bits
