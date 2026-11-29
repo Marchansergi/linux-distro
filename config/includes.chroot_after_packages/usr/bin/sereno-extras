@@ -7,24 +7,30 @@
 #
 # Paquetes: windows, programacion, juegos, steam
 # Las líneas "## texto" son el progreso que muestra la Bienvenida.
+# Códigos de salida: 0 bien, 1 fallo, 2 uso incorrecto, 3 sin Internet,
+# 4 sin espacio en disco.
 # GPL-3.0-or-later
 set -u
 
 APT_windows=""
 FLAT_windows="com.usebottles.bottles"
 KEY_windows="flatpak:com.usebottles.bottles"
+MB_windows=4000
 
 APT_programacion="build-essential gdb python3-dev python3-venv python3-pip nodejs npm default-jdk meld"
 FLAT_programacion="com.visualstudio.code"
 KEY_programacion="flatpak:com.visualstudio.code"
+MB_programacion=3000
 
-APT_juegos="supertuxkart supertux 0ad luanti pingus frozen-bubble"
+APT_juegos="supertuxkart supertux luanti pingus frozen-bubble"
 FLAT_juegos=""
 KEY_juegos="dpkg:supertuxkart"
+MB_juegos=1500
 
 APT_steam=""
 FLAT_steam="com.valvesoftware.Steam"
 KEY_steam="flatpak:com.valvesoftware.Steam"
+MB_steam=2500
 
 conocido() {
 	case "$1" in windows|programacion|juegos|steam) return 0 ;; esac
@@ -62,6 +68,15 @@ echo "## Comprobando la conexión a Internet..."
 if ! getent hosts deb.debian.org >/dev/null 2>&1 && ! getent hosts dl.flathub.org >/dev/null 2>&1; then
 	echo "## No hay conexión a Internet. Conéctate y vuelve a intentarlo."
 	exit 3
+fi
+
+# Espacio libre (aproximado, con margen): mejor avisar antes que fallar a medias
+necesario=0
+for p in "$@"; do necesario=$((necesario + $(valor MB "$p"))); done
+libre=$(df -Pm /var | awk 'NR==2 {print $4}')
+if [ "${libre:-0}" -lt "$necesario" ]; then
+	echo "## No hay espacio suficiente: hacen falta unos $((necesario / 1000)) GB libres y hay $((libre / 1000)) GB."
+	exit 4
 fi
 
 apt_pkgs=""

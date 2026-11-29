@@ -218,13 +218,13 @@ class Welcome(Gtk.Window):
     # --- paquetes extra -------------------------------------------------------------
     PACKS = [
         ("windows", "wine", "Programas de Windows",
-         "Instala Bottles para ejecutar muchos programas .exe de Windows."),
+         "Instala Bottles para ejecutar muchos programas .exe de Windows (unos 3 GB)."),
         ("programacion", "applications-development", "Herramientas de programación",
-         "Visual Studio Code, compiladores C/C++, Python, Node.js, Java y Git."),
+         "Visual Studio Code, compiladores C/C++, Python, Node.js y Java (unos 2 GB)."),
         ("juegos", "applications-games", "Juegos libres",
-         "SuperTuxKart, SuperTux, 0 A.D., Luanti (tipo Minecraft) y más."),
+         "SuperTuxKart, SuperTux, Luanti (tipo Minecraft), Pingus y Frozen Bubble (unos 800 MB)."),
         ("steam", "steam", "Steam",
-         "La tienda de juegos de Valve. Con Proton funcionan muchos juegos de Windows."),
+         "La tienda de juegos de Valve. Con Proton funcionan muchos juegos de Windows (1,5 GB)."),
     ]
 
     def extra_cards(self):
@@ -238,6 +238,15 @@ class Welcome(Gtk.Window):
         return items
 
     def install_pack(self, key, title):
+        if LIVE:
+            msg = Gtk.MessageDialog(transient_for=self, message_type=Gtk.MessageType.INFO,
+                                    buttons=Gtk.ButtonsType.OK, text="Primero instala Sereno Linux")
+            msg.format_secondary_text("En la sesión de prueba lo que instales se guarda en la memoria "
+                                      "y se pierde al apagar. Instala Sereno en el equipo y después "
+                                      "añade %s desde aquí." % title)
+            msg.run()
+            msg.destroy()
+            return
         if subprocess.run(["sereno-extras", "--estado", key]).returncode == 0:
             msg = Gtk.MessageDialog(transient_for=self, message_type=Gtk.MessageType.INFO,
                                     buttons=Gtk.ButtonsType.OK, text="%s ya está instalado" % title)
@@ -353,6 +362,7 @@ class InstallDialog(Gtk.Window):
         self.set_position(Gtk.WindowPosition.CENTER_ON_PARENT)
         self.parent_win = parent
         self.finished = False
+        self.last_status = "No hay espacio suficiente en el disco."
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         for side in ("top", "bottom", "start", "end"):
             getattr(box, "set_margin_" + side)(18)
@@ -401,6 +411,7 @@ class InstallDialog(Gtk.Window):
                 text = data.decode("utf-8", "replace") if isinstance(data, bytes) else data
                 for line in text.splitlines():
                     if line.startswith("## "):
+                        self.last_status = line[3:]
                         self.status.set_text(line[3:])
                 self.buf.insert(self.buf.get_end_iter(), text)
                 self.view.scroll_to_iter(self.buf.get_end_iter(), 0, False, 0, 0)
@@ -419,6 +430,9 @@ class InstallDialog(Gtk.Window):
         elif code in (126, 127):
             self.bar.set_fraction(0.0)
             self.status.set_text("Instalación cancelada.")
+        elif code == 4:
+            self.bar.set_fraction(0.0)
+            self.status.set_text(self.last_status)
         elif code == 3:
             self.bar.set_fraction(0.0)
             self.status.set_text("No hay conexión a Internet. Conéctate y vuelve a intentarlo.")

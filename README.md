@@ -19,7 +19,11 @@ cualquiera la pueda usar sin conocimientos técnicos.
 | Drivers | `sereno-drivers`: detecta NVIDIA e instala el driver propietario | El equivalente sencillo al gestor de drivers de Mint/Ubuntu |
 | Aplicaciones | Firefox ESR, LibreOffice, VLC, visor de imágenes y de PDF, calculadora, terminal, GParted, Timeshift | Lo básico para el día a día |
 | Multimedia | FFmpeg y GStreamer completos (good, bad, ugly, libav) | Reproduce cualquier formato de vídeo y audio |
-| Software extra | GNOME Software + Flathub + Synaptic | Una tienda de aplicaciones gráfica |
+| Tienda de aplicaciones | GNOME Software con **Flathub, Snap y Debian** + Synaptic | Las mismas aplicaciones que la tienda de Ubuntu (Snap) y que Flathub, en un solo sitio |
+| Programas de Windows | Bottles (un clic desde la Bienvenida) | Ejecuta muchos `.exe`. No todos: ver limitaciones |
+| Programación | git y Geany de serie; con un clic: VS Code, gcc/g++, gdb, Python, Node.js, Java, Meld | Lo pesado solo se descarga si lo necesitas |
+| Juegos | De serie: solitarios, buscaminas, sudoku, ajedrez, Quadrapassel. Con un clic: SuperTuxKart, SuperTux, Luanti, Pingus, Frozen Bubble y Steam (0 A.D. y muchos más, en la Tienda) | Libres y de código abierto (salvo Steam) |
+| Para quien viene de Windows | Barra y menú como Windows, Win+E, Win+D, Win+L, Ctrl+Mayús+Esc, fuentes compatibles con Calibri/Cambria y tabla de equivalencias en la Bienvenida | Para no perderse el primer día |
 | Idioma | Español (España) por defecto | Se puede cambiar en el instalador |
 
 ### Hardware y virtualización
@@ -45,6 +49,12 @@ cualquiera la pueda usar sin conocimientos técnicos.
 - **NVIDIA**: por defecto se usa el driver libre `nouveau`. El propietario se
   instala con un clic desde la Bienvenida ("Drivers de la tarjeta gráfica"),
   con conexión a Internet.
+- **Programas de Windows**: Bottles (Wine) ejecuta muchos programas, pero no
+  todos. Suelen fallar los juegos con antitrampas (Valorant, Fortnite…), Adobe
+  (Photoshop, Premiere) y Microsoft Office completo. Para Office hay
+  LibreOffice o la versión web de Microsoft 365.
+- **Los packs de la Bienvenida necesitan Internet**: no caben en la ISO (Wine,
+  Java, Node.js y SuperTuxKart suman más de 2 GB).
 - **VirtualBox**: el portapapeles compartido y las carpetas compartidas
   necesitan las *Guest Additions* de Oracle, que Debian no distribuye.
 - **Menú de GRUB del sistema instalado**: pone "Debian GNU/Linux" y no "Sereno".
