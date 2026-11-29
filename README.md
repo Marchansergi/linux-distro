@@ -51,6 +51,11 @@ cualquiera la pueda usar sin conocimientos técnicos.
   Es a propósito: el GRUB firmado para Secure Boot solo busca su configuración
   en `/EFI/debian`. Si se cambiase el nombre, los equipos con Secure Boot no
   arrancarían tras la primera actualización de GRUB.
+- **Instalador**: Calamares tiene un aspecto Qt claro que no casa del todo con
+  el escritorio oscuro, y en el esquema de particiones la del sistema aparece
+  como "Debian" (por el mismo motivo de Secure Boot).
+- **Solo probado en máquinas virtuales** (QEMU con BIOS, UEFI y UEFI con
+  Secure Boot). En hardware real puede haber problemas que aquí no se han visto.
 - Un equipo con hardware muy nuevo puede necesitar un kernel más reciente
   (`linux-image-amd64` de `trixie-backports`).
 
