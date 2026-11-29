@@ -49,7 +49,17 @@ instalado también había una terminal abierta.
 
 ## Dónde está Sereno por delante
 
-- **ISO más pequeña** (casi 1 GB menos) y menos paquetes.
+- **ISO más pequeña** (unos 800 MB menos, 1,97 GiB frente a 2,76) aunque
+  ahora trae Snap, juegos ligeros y git.
+- **Tienda con Snap y Flathub a la vez**. Linux Mint bloquea Snap a propósito;
+  Sereno lo trae activado, así que tiene el catálogo de la tienda de Ubuntu
+  además del de Flathub. Comprobado: instala aplicaciones de la Snap Store.
+- **Packs de un clic** en la Bienvenida para programas de Windows (Bottles),
+  programación (VS Code, compiladores, Python, Node.js, Java), juegos libres y
+  Steam. En Mint todo eso se busca a mano en la tienda. Comprobados en una VM:
+  Bottles y el pack de juegos se instalan y arrancan (SuperTuxKart en español).
+  El de programación y el de Steam usan el mismo mecanismo pero no los he
+  instalado en la prueba.
 - **zram activado de serie**: el sistema aguanta mejor cuando se queda sin
   memoria.
 - **Aspecto propio y coherente**: tema oscuro Orchis, iconos Papirus, cursor
@@ -58,8 +68,9 @@ instalado también había una terminal abierta.
 - **Instalación sin Internet**: GRUB y shim se instalan desde la propia ISO.
   Comprobado instalando en una VM sin tarjeta de red: termina bien, arranca con
   Secure Boot y deja Europa/Madrid y español de España.
-- **Todo viene de los repositorios de Debian**: no hay repositorios de
-  terceros, así que todo se actualiza con Debian.
+- **Todo lo que viene en la ISO sale de los repositorios de Debian**: no hay
+  repositorios de terceros, así que se actualiza con Debian. Lo de los packs
+  viene de Debian y de Flathub.
 
 ## Conclusión
 
