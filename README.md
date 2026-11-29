@@ -13,7 +13,7 @@ cualquiera la pueda usar sin conocimientos técnicos.
 | Servidor gráfico | Xorg | Es lo que mejor funciona en máquinas virtuales y en hardware antiguo o raro |
 | Escritorio | Cinnamon | Se parece a Windows: barra inferior, menú de inicio y bandeja. No hay que aprender nada |
 | Inicio de sesión | LightDM + Slick Greeter | Ligero y fiable |
-| Instalador | Calamares (gráfico) | Instalación en pocos clics, con cifrado de disco opcional |
+| Instalador | Calamares (gráfico) | Instalación en pocos clics, con cifrado de disco opcional. Funciona **sin Internet**: todo lo necesario va en la ISO |
 | Aspecto | Tema Orchis (oscuro o claro), iconos Papirus, cursor Bibata, fuente Inter, 3 fondos propios | Moderno, con esquinas redondeadas, y todo sale de los repositorios de Debian, así que se actualiza solo |
 | Bienvenida | App propia: instalar, actualizar, drivers, copias de seguridad, cambiar entre oscuro y claro | Lo que hace la pantalla de bienvenida de Linux Mint |
 | Drivers | `sereno-drivers`: detecta NVIDIA e instala el driver propietario | El equivalente sencillo al gestor de drivers de Mint/Ubuntu |

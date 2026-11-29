@@ -56,6 +56,8 @@ instalado también había una terminal abierta.
   Bibata, fuente Inter, fondos y pantalla de arranque propios, y paso de oscuro
   a claro con un clic desde la Bienvenida. Esto es cuestión de gusto.
 - **Instalación sin Internet**: GRUB y shim se instalan desde la propia ISO.
+  Comprobado instalando en una VM sin tarjeta de red: termina bien, arranca con
+  Secure Boot y deja Europa/Madrid y español de España.
 - **Todo viene de los repositorios de Debian**: no hay repositorios de
   terceros, así que todo se actualiza con Debian.
 
