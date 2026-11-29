@@ -61,3 +61,7 @@ color-scheme='prefer-dark'
 
 [org.gnome.software]
 first-run=false
+
+# Atajos como en Windows (Win+E y Win+D ya vienen de serie en Cinnamon)
+[org.cinnamon.desktop.keybindings.media-keys]
+screensaver=['<Control><Alt>l', '<Super>l', 'XF86ScreenSaver']

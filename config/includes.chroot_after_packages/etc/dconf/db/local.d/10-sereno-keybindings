@@ -1,0 +1,10 @@
+# Ctrl+Mayús+Esc abre el Monitor del sistema, como el Administrador de tareas
+# de Windows. Los atajos personalizados de Cinnamon usan un esquema
+# reubicable, así que no se pueden poner en un .gschema.override.
+[org/cinnamon/desktop/keybindings]
+custom-list=['custom0']
+
+[org/cinnamon/desktop/keybindings/custom-keybindings/custom0]
+name='Administrador de tareas'
+command='gnome-system-monitor'
+binding=['<Primary><Shift>Escape']

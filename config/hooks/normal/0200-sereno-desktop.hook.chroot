@@ -3,6 +3,8 @@
 set -e
 
 glib-compile-schemas /usr/share/glib-2.0/schemas
+# Valores por defecto del sistema en dconf (atajos personalizados)
+dconf update
 
 # Pantalla de arranque gráfica de Sereno: reutiliza la animación del tema
 # "spinner" de Debian y añade el logo de Sereno como marca de agua.

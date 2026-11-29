@@ -36,6 +36,9 @@ CSS = b"""
 .card-title { font-weight: 700; }
 .card-desc { font-size: 12px; opacity: 0.75; }
 .theme-btn { border-radius: 12px; padding: 6px; }
+.done { color: #3fb950; font-weight: 700; }
+.eq-win { opacity: 0.75; }
+.eq-lin { font-weight: 700; }
 """
 
 
@@ -93,6 +96,10 @@ class Welcome(Gtk.Window):
 
         body.pack_start(self.section("Primeros pasos"), False, False, 0)
         body.pack_start(self.cards(self.first_steps()), False, False, 0)
+        body.pack_start(self.section("Añadir más programas"), False, False, 0)
+        body.pack_start(self.cards(self.extra_cards()), False, False, 0)
+        body.pack_start(self.section("¿Vienes de Windows?"), False, False, 0)
+        body.pack_start(self.windows_box(), False, False, 0)
         body.pack_start(self.section("Apariencia"), False, False, 0)
         body.pack_start(self.appearance(), False, False, 0)
         body.pack_start(self.section("Ayuda"), False, False, 0)
@@ -145,7 +152,7 @@ class Welcome(Gtk.Window):
         label.get_style_context().add_class("section")
         return label
 
-    def card(self, icon, title, desc, callback):
+    def card(self, icon, title, desc, callback, badge=None):
         button = Gtk.Button()
         button.set_relief(Gtk.ReliefStyle.NORMAL)
         button.get_style_context().add_class("card")
@@ -160,6 +167,10 @@ class Welcome(Gtk.Window):
         d.get_style_context().add_class("card-desc")
         text.pack_start(t, False, False, 0)
         text.pack_start(d, False, False, 0)
+        if badge:
+            b = Gtk.Label(label=badge, xalign=0)
+            b.get_style_context().add_class("done")
+            text.pack_start(b, False, False, 0)
         box.pack_start(text, True, True, 0)
         button.add(box)
         button.connect("clicked", lambda *_: callback())
@@ -203,6 +214,75 @@ class Welcome(Gtk.Window):
                       "Pantalla, red, sonido, impresoras, usuarios, teclado...",
                       lambda: run("cinnamon-settings")))
         return items
+
+    # --- paquetes extra -------------------------------------------------------------
+    PACKS = [
+        ("windows", "wine", "Programas de Windows",
+         "Instala Bottles para ejecutar muchos programas .exe de Windows."),
+        ("programacion", "applications-development", "Herramientas de programación",
+         "Visual Studio Code, compiladores C/C++, Python, Node.js, Java y Git."),
+        ("juegos", "applications-games", "Juegos libres",
+         "SuperTuxKart, SuperTux, 0 A.D., Luanti (tipo Minecraft) y más."),
+        ("steam", "steam", "Steam",
+         "La tienda de juegos de Valve. Con Proton funcionan muchos juegos de Windows."),
+    ]
+
+    def extra_cards(self):
+        items = []
+        for key, icon, title, desc in self.PACKS:
+            if not Gtk.IconTheme.get_default().has_icon(icon):
+                icon = "package-x-generic"
+            done = subprocess.run(["sereno-extras", "--estado", key]).returncode == 0
+            items.append((icon, title, desc, lambda k=key, t=title: self.install_pack(k, t),
+                          "✓ Instalado" if done else None))
+        return items
+
+    def install_pack(self, key, title):
+        if subprocess.run(["sereno-extras", "--estado", key]).returncode == 0:
+            msg = Gtk.MessageDialog(transient_for=self, message_type=Gtk.MessageType.INFO,
+                                    buttons=Gtk.ButtonsType.OK, text="%s ya está instalado" % title)
+            msg.format_secondary_text("Encontrarás los programas en el menú de inicio.")
+            msg.run()
+            msg.destroy()
+            return
+        InstallDialog(self, key, title).show_all()
+
+    # --- desde Windows ----------------------------------------------------------------
+    EQUIV = [
+        ("Word, Excel, PowerPoint", "LibreOffice Writer, Calc, Impress (abre y guarda .docx, .xlsx, .pptx)"),
+        ("Explorador de archivos", "Archivos (Nemo) · también con Win+E"),
+        ("Panel de control / Configuración", "Configuración del sistema"),
+        ("Administrador de tareas", "Monitor del sistema · también con Ctrl+Mayús+Esc"),
+        ("Microsoft Store", "Tienda de aplicaciones (Flathub, Snap y Debian)"),
+        ("Bloc de notas", "Editor de texto"),
+        ("Fotos / Reproductor", "Visor de imágenes y VLC"),
+        ("Paint / Photoshop", "Pinta, Krita o GIMP (desde la Tienda)"),
+        ("Programas .exe", "Bottles (botón «Programas de Windows» de arriba)"),
+        ("Restaurar sistema", "Timeshift (copias de seguridad)"),
+        ("Bloquear el equipo (Win+L)", "Igual: Win+L"),
+    ]
+
+    def windows_box(self):
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        intro = Gtk.Label(xalign=0, wrap=True)
+        intro.set_text("El menú de inicio está abajo a la izquierda (o tecla Windows) y la barra "
+                       "de tareas funciona igual. Esto es lo que sustituye a cada programa:")
+        box.pack_start(intro, False, False, 0)
+        grid = Gtk.Grid(column_spacing=24, row_spacing=6)
+        for i, (win, lin) in enumerate(self.EQUIV):
+            a = Gtk.Label(label=win, xalign=0)
+            a.get_style_context().add_class("eq-win")
+            b = Gtk.Label(label=lin, xalign=0, wrap=True)
+            b.get_style_context().add_class("eq-lin")
+            grid.attach(a, 0, i, 1, 1)
+            grid.attach(b, 1, i, 1, 1)
+        box.pack_start(grid, False, False, 0)
+        note = Gtk.Label(xalign=0, wrap=True)
+        note.set_markup("<small>No todos los programas de Windows funcionan en Linux: los juegos con "
+                        "antitrampas y programas como Adobe o Microsoft Office completo suelen fallar. "
+                        "Casi siempre hay una alternativa en la Tienda.</small>")
+        box.pack_start(note, False, False, 0)
+        return box
 
     def help_cards(self):
         return [
@@ -262,6 +342,89 @@ class Welcome(Gtk.Window):
                 os.remove(NO_AUTOSTART)
         else:
             open(NO_AUTOSTART, "w").close()
+
+
+class InstallDialog(Gtk.Window):
+    """Instala un paquete extra y muestra el progreso."""
+
+    def __init__(self, parent, key, title):
+        super().__init__(title="Instalando: " + title, transient_for=parent, modal=True)
+        self.set_default_size(560, 220)
+        self.set_position(Gtk.WindowPosition.CENTER_ON_PARENT)
+        self.parent_win = parent
+        self.finished = False
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        for side in ("top", "bottom", "start", "end"):
+            getattr(box, "set_margin_" + side)(18)
+        self.add(box)
+        self.status = Gtk.Label(label="Preparando... (te pedirá tu contraseña)", xalign=0, wrap=True)
+        self.status.get_style_context().add_class("card-title")
+        box.pack_start(self.status, False, False, 0)
+        self.bar = Gtk.ProgressBar()
+        box.pack_start(self.bar, False, False, 0)
+        exp = Gtk.Expander(label="Detalles")
+        self.buf = Gtk.TextBuffer()
+        view = Gtk.TextView(buffer=self.buf, editable=False, monospace=True)
+        sw = Gtk.ScrolledWindow(min_content_height=180)
+        sw.add(view)
+        self.view = view
+        exp.add(sw)
+        box.pack_start(exp, True, True, 0)
+        self.button = Gtk.Button(label="Cerrar")
+        self.button.set_sensitive(False)
+        self.button.set_halign(Gtk.Align.END)
+        self.button.connect("clicked", lambda *_: self.destroy())
+        box.pack_end(self.button, False, False, 0)
+        self.connect("delete-event", lambda *_: not self.finished)
+
+        flags = GLib.SpawnFlags.SEARCH_PATH | GLib.SpawnFlags.DO_NOT_REAP_CHILD
+        pid, _in, out, _err = GLib.spawn_async(["pkexec", "/usr/bin/sereno-extras", key], flags=flags,
+                                               standard_output=True, standard_error=True)
+        for fd in (out, _err):
+            ch = GLib.IOChannel.unix_new(fd)
+            ch.set_flags(GLib.IOFlags.NONBLOCK)
+            GLib.io_add_watch(ch, GLib.PRIORITY_DEFAULT, GLib.IOCondition.IN | GLib.IOCondition.HUP, self.on_out)
+        GLib.child_watch_add(GLib.PRIORITY_DEFAULT, pid, self.on_exit)
+        self.pulse = GLib.timeout_add(150, self.on_pulse)
+
+    def on_pulse(self):
+        self.bar.pulse()
+        return True
+
+    def on_out(self, ch, cond):
+        if cond & GLib.IOCondition.IN:
+            try:
+                data = ch.read()
+            except GLib.Error:
+                data = None
+            if data:
+                text = data.decode("utf-8", "replace") if isinstance(data, bytes) else data
+                for line in text.splitlines():
+                    if line.startswith("## "):
+                        self.status.set_text(line[3:])
+                self.buf.insert(self.buf.get_end_iter(), text)
+                self.view.scroll_to_iter(self.buf.get_end_iter(), 0, False, 0, 0)
+                return True
+        return not (cond & GLib.IOCondition.HUP)
+
+    def on_exit(self, pid, status):
+        GLib.spawn_close_pid(pid)
+        GLib.source_remove(self.pulse)
+        self.finished = True
+        self.button.set_sensitive(True)
+        code = os.waitstatus_to_exitcode(status) if hasattr(os, "waitstatus_to_exitcode") else status >> 8
+        if code == 0:
+            self.bar.set_fraction(1.0)
+            self.status.set_text("¡Listo! Ya puedes abrir los programas desde el menú.")
+        elif code in (126, 127):
+            self.bar.set_fraction(0.0)
+            self.status.set_text("Instalación cancelada.")
+        elif code == 3:
+            self.bar.set_fraction(0.0)
+            self.status.set_text("No hay conexión a Internet. Conéctate y vuelve a intentarlo.")
+        else:
+            self.bar.set_fraction(0.0)
+            self.status.set_text("Algo ha fallado. Abre «Detalles» para ver qué ha pasado.")
 
 
 def main():

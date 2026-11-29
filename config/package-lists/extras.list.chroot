@@ -1,0 +1,23 @@
+# Tienda compatible con Snap (las mismas aplicaciones que la de Ubuntu)
+snapd
+gnome-software-plugin-snap
+
+# Fuentes métricamente compatibles con Calibri y Cambria: los documentos de
+# Word se ven con la misma maquetación
+fonts-crosextra-carlito
+fonts-crosextra-caladea
+
+# Programación básica (lo pesado se instala con un clic desde la Bienvenida)
+git
+geany
+
+# Juegos ligeros
+aisleriot
+gnome-mines
+gnome-sudoku
+gnome-chess
+gnuchess
+quadrapassel
+
+# Para los atajos personalizados por defecto (dconf update)
+dconf-cli
