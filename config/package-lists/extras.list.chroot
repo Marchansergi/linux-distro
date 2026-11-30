@@ -7,7 +7,9 @@ gnome-software-plugin-snap
 fonts-crosextra-carlito
 fonts-crosextra-caladea
 
-# Programación básica (lo pesado se instala con un clic desde la Bienvenida)
+# Programación de serie: git, Python con venv y pip, y (como recomendados de
+# python3-pip) gcc, g++, make y las cabeceras de Python. Lo pesado (VS Code,
+# Node.js, Java, contenedores) se instala con un clic desde la Bienvenida.
 git
 python3-venv
 python3-pip

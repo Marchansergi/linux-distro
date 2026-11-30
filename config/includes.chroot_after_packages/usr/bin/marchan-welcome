@@ -237,7 +237,7 @@ class Welcome(Gtk.Window):
                            "Visual Studio Code oficial, gcc/g++, gdb, cmake, Python, Node.js, Java, "
                            "Podman y Distrobox (unos 2 GB)."),
             ("utilities-terminal", "Terminal",
-             "git, Python (venv y pip) y fastfetch ya vienen instalados. Ctrl+Alt+T la abre.",
+             "git, gcc/g++, make y Python (venv y pip) ya vienen instalados. Ctrl+Alt+T la abre.",
              lambda: run("gnome-terminal")),
         ]
 

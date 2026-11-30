@@ -22,7 +22,7 @@ cualquiera la pueda usar sin conocimientos técnicos.
 | Multimedia | FFmpeg y GStreamer completos (good, bad, ugly, libav) | Reproduce cualquier formato de vídeo y audio |
 | Tienda de aplicaciones | GNOME Software con **Flathub, Snap y Debian** + Synaptic | Las mismas aplicaciones que la tienda de Ubuntu (Snap) y que Flathub, en un solo sitio |
 | Programas de Windows | Bottles (un clic desde la Bienvenida) | Ejecuta muchos `.exe`. No todos: ver limitaciones |
-| Programación | De serie: git, Python con venv y pip, fastfetch. Con un clic: **VS Code oficial** (.deb de Microsoft, se actualiza con el sistema), gcc/g++, gdb, cmake, Node.js, Java, Podman, Distrobox, Meld | Lo pesado solo se descarga si lo necesitas |
+| Programación | De serie: git, gcc/g++/make, Python con venv, pip y cabeceras, fastfetch. Con un clic: **VS Code oficial** (.deb de Microsoft, se actualiza con el sistema), gdb, cmake, Node.js, Java, Podman, Distrobox, Meld | Lo pesado solo se descarga si lo necesitas |
 | Gaming | De serie: GameMode, MangoHud, reglas para mandos (`steam-devices`) y `vm.max_map_count` alto (lo piden muchos juegos con Proton). Con un clic: Steam con Proton, Heroic (Epic/GOG), Lutris, ProtonUp-Qt, y juegos libres nativos (SuperTuxKart, SuperTux, Luanti, Pingus, Frozen Bubble) | Solo lo que funciona en Linux. Enlaces a ProtonDB y a la lista de juegos con antitrampas para no comprar algo que no va |
 | Para quien viene de Windows | Barra y menú como Windows, Win+E, Win+D, Win+L, Ctrl+Mayús+Esc, fuentes compatibles con Calibri/Cambria y tabla de equivalencias en la Bienvenida | Para no perderse el primer día |
 | Idioma | Español (España) por defecto | Se puede cambiar en el instalador |
