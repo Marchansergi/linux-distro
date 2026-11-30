@@ -49,17 +49,19 @@ instalado también había una terminal abierta.
 
 ## Dónde está Marchan por delante
 
-- **ISO más pequeña** (unos 800 MB menos, 1,97 GiB frente a 2,76) aunque
-  ahora trae Snap, juegos ligeros y git.
+- **ISO más pequeña** (unos 760 MB menos, 2,00 GiB frente a 2,76) aunque
+  trae Snap, compiladores (gcc/g++), git y herramientas de gaming.
 - **Tienda con Snap y Flathub a la vez**. Linux Mint bloquea Snap a propósito;
   Marchan lo trae activado, así que tiene el catálogo de la tienda de Ubuntu
   además del de Flathub. Comprobado: instala aplicaciones de la Snap Store.
-- **Packs de un clic** en la Bienvenida para programas de Windows (Bottles),
-  programación (VS Code, compiladores, Python, Node.js, Java), juegos libres y
-  Steam. En Mint todo eso se busca a mano en la tienda. Comprobados en una VM:
-  Bottles y el pack de juegos se instalan y arrancan (SuperTuxKart en español).
-  El de programación y el de Steam usan el mismo mecanismo pero no los he
-  instalado en la prueba.
+- **Enfocada a programar y jugar**: gcc/g++, git, Python, GameMode, MangoHud y
+  reglas para mandos de serie, y packs de un clic para programación (VS Code
+  oficial, Node.js, Java, Podman, Distrobox), gaming (Steam con Proton, Heroic,
+  Lutris, ProtonUp-Qt), juegos libres nativos y programas de Windows (Bottles).
+  En Mint todo eso se busca a mano en la tienda. Comprobados en una VM: Bottles,
+  el pack de juegos (SuperTuxKart arranca en español) y la parte de Debian del
+  de programación (Podman, Distrobox, Node.js 20, Java 21). **Sin probar**: la
+  descarga de VS Code y el pack de gaming.
 - **zram activado de serie**: el sistema aguanta mejor cuando se queda sin
   memoria.
 - **Aspecto propio y coherente**: tema oscuro Orchis, iconos Papirus, cursor

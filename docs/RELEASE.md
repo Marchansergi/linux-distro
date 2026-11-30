@@ -14,9 +14,10 @@ Grábala en un USB de 4 GB o más con **balenaEtcher** o **Rufus en modo DD** (W
 
 - Arranque en BIOS y UEFI, también con **Secure Boot** activado.
 - Instalador gráfico que funciona **sin Internet**.
-- Firefox, LibreOffice, VLC, códecs, Timeshift, juegos ligeros, git.
+- Escritorio limpio (barra centrada, sin iconos) y fondos propios de Marchan en 4K.
+- Firefox, LibreOffice, VLC, códecs, Timeshift, git, gcc/g++, Python, GameMode y MangoHud.
 - Tienda de aplicaciones con **Flathub y Snap** (las mismas apps que la de Ubuntu).
-- Bienvenida con packs de un clic: programas de Windows (Bottles), programación (VS Code, compiladores, Python, Node.js, Java), juegos libres y Steam.
+- Bienvenida con packs de un clic: programación (VS Code oficial, Node.js, Java, Podman, Distrobox), gaming (Steam con Proton, Heroic, Lutris, ProtonUp-Qt), juegos libres nativos y programas de Windows (Bottles).
 - Atajos y equivalencias para quien viene de Windows.
 - `fastfetch` (y `neofetch`) con el logo de Marchan.
 
