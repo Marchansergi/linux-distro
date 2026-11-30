@@ -142,8 +142,7 @@ class Welcome(Gtk.Window):
         title = Gtk.Label(label="Bienvenido a Marchan Linux", xalign=0)
         title.get_style_context().add_class("hero-title")
         sub = Gtk.Label(xalign=0, wrap=True)
-        sub.set_text("Un sistema sencillo, estable y bonito, basado en Debian 13. "
-                     "Aquí tienes lo necesario para dejarlo a tu gusto.")
+        sub.set_text("Limpio, rápido y listo para programar y jugar. Basado en Debian 13.")
         sub.get_style_context().add_class("hero-sub")
         text.pack_start(title, False, False, 0)
         text.pack_start(sub, False, False, 0)
