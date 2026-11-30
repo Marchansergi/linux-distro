@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=Bienvenida de Sereno Linux
-Exec=sereno-welcome --autostart
-Icon=sereno-logo
+Name=Bienvenida de Marchan Linux
+Exec=marchan-welcome --autostart
+Icon=marchan-logo
 NoDisplay=true
 OnlyShowIn=X-Cinnamon;
 X-GNOME-Autostart-Delay=4

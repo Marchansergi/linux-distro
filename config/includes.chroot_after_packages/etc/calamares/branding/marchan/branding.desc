@@ -1,5 +1,5 @@
 ---
-componentName:  sereno
+componentName:  marchan
 
 welcomeStyleCalamares: true
 welcomeExpandingLogo: true
@@ -8,12 +8,12 @@ windowSize: 900px,620px
 windowPlacement: center
 
 strings:
-    productName:         Sereno Linux
-    shortProductName:    Sereno
+    productName:         Marchan Linux
+    shortProductName:    Marchan
     version:             13
     shortVersion:        13
-    versionedName:       Sereno Linux 13
-    shortVersionedName:  Sereno 13
+    versionedName:       Marchan Linux 13
+    shortVersionedName:  Marchan 13
     # El menú de GRUB y el directorio EFI deben seguir siendo "Debian"
     # para que el arranque con Secure Boot (shim firmado) funcione.
     bootloaderEntryName: Debian

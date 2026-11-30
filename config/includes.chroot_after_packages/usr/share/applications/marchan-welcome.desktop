@@ -2,10 +2,10 @@
 Type=Application
 Name=Bienvenida
 Name[en]=Welcome
-Comment=Primeros pasos con Sereno Linux
-Comment[en]=Get started with Sereno Linux
-Exec=sereno-welcome
-Icon=sereno-logo
+Comment=Primeros pasos con Marchan Linux
+Comment[en]=Get started with Marchan Linux
+Exec=marchan-welcome
+Icon=marchan-logo
 Terminal=false
 Categories=GTK;System;Settings;
 Keywords=bienvenida;welcome;drivers;tema;apariencia;

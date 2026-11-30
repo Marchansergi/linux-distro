@@ -21,3 +21,6 @@ quadrapassel
 
 # Para los atajos personalizados por defecto (dconf update)
 dconf-cli
+
+# Información del sistema con el logo de Marchan (también responde a "neofetch")
+fastfetch

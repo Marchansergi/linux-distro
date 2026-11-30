@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-# Bienvenida de Sereno Linux: primeros pasos, apariencia y ayuda.
+# Bienvenida de Marchan Linux: primeros pasos, apariencia y ayuda.
 # GPL-3.0-or-later
 
 import os
@@ -10,20 +10,20 @@ import gi
 gi.require_version("Gtk", "3.0")
 from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk  # noqa: E402
 
-BG_DIR = "/usr/share/backgrounds/sereno"
-LOGO = "/usr/share/icons/hicolor/scalable/apps/sereno-logo.svg"
-CONFIG_DIR = os.path.join(GLib.get_user_config_dir(), "sereno")
+BG_DIR = "/usr/share/backgrounds/marchan"
+LOGO = "/usr/share/icons/hicolor/scalable/apps/marchan-logo.svg"
+CONFIG_DIR = os.path.join(GLib.get_user_config_dir(), "marchan")
 NO_AUTOSTART = os.path.join(CONFIG_DIR, "welcome-done")
 LIVE = "boot=live" in open("/proc/cmdline").read().split() or os.path.isdir("/run/live/medium")
 
 THEMES = {
     "dark": {
         "gtk": "Orchis-Dark", "icons": "Papirus-Dark", "scheme": "prefer-dark",
-        "wallpaper": "sereno-noche.jpg",
+        "wallpaper": "marchan-noche.jpg",
     },
     "light": {
         "gtk": "Orchis-Light", "icons": "Papirus-Light", "scheme": "prefer-light",
-        "wallpaper": "sereno-dia.jpg",
+        "wallpaper": "marchan-dia.jpg",
     },
 }
 
@@ -67,14 +67,14 @@ def has_nvidia():
 
 class Welcome(Gtk.Window):
     def __init__(self):
-        super().__init__(title="Bienvenido a Sereno Linux")
+        super().__init__(title="Bienvenido a Marchan Linux")
         screen = Gdk.Screen.get_default()
         height = 640
         if screen is not None:
             height = max(480, min(640, screen.get_height() - 120))
         self.set_default_size(860, height)
         self.set_position(Gtk.WindowPosition.CENTER)
-        self.set_icon_name("sereno-logo")
+        self.set_icon_name("marchan-logo")
 
         provider = Gtk.CssProvider()
         provider.load_from_data(CSS)
@@ -135,7 +135,7 @@ class Welcome(Gtk.Window):
         except GLib.Error:
             pass
         text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4, valign=Gtk.Align.CENTER)
-        title = Gtk.Label(label="Bienvenido a Sereno Linux", xalign=0)
+        title = Gtk.Label(label="Bienvenido a Marchan Linux", xalign=0)
         title.get_style_context().add_class("hero-title")
         sub = Gtk.Label(xalign=0, wrap=True)
         sub.set_text("Un sistema sencillo, estable y bonito, basado en Debian 13. "
@@ -191,7 +191,7 @@ class Welcome(Gtk.Window):
     def first_steps(self):
         items = []
         if LIVE:
-            items.append(("sereno-logo", "Instalar Sereno Linux",
+            items.append(("marchan-logo", "Instalar Marchan Linux",
                           "Instálalo en este equipo en unos minutos, sin conocimientos técnicos.",
                           lambda: run("calamares-install-debian")))
         items.append(("system-software-update", "Actualizar el sistema",
@@ -205,7 +205,7 @@ class Welcome(Gtk.Window):
                       "Drivers de la tarjeta gráfica",
                       "Se ha detectado una NVIDIA: instala su driver para juegos y vídeo."
                       if nvidia else "Comprueba si tu equipo necesita drivers adicionales.",
-                      lambda: in_terminal("sereno-drivers")))
+                      lambda: in_terminal("marchan-drivers")))
         if shutil.which("timeshift-launcher") or shutil.which("timeshift-gtk"):
             items.append(("timeshift", "Copias de seguridad",
                           "Crea puntos de restauración para volver atrás si algo falla.",
@@ -232,7 +232,7 @@ class Welcome(Gtk.Window):
         for key, icon, title, desc in self.PACKS:
             if not Gtk.IconTheme.get_default().has_icon(icon):
                 icon = "package-x-generic"
-            done = subprocess.run(["sereno-extras", "--estado", key]).returncode == 0
+            done = subprocess.run(["marchan-extras", "--estado", key]).returncode == 0
             items.append((icon, title, desc, lambda k=key, t=title: self.install_pack(k, t),
                           "✓ Instalado" if done else None))
         return items
@@ -240,14 +240,14 @@ class Welcome(Gtk.Window):
     def install_pack(self, key, title):
         if LIVE:
             msg = Gtk.MessageDialog(transient_for=self, message_type=Gtk.MessageType.INFO,
-                                    buttons=Gtk.ButtonsType.OK, text="Primero instala Sereno Linux")
+                                    buttons=Gtk.ButtonsType.OK, text="Primero instala Marchan Linux")
             msg.format_secondary_text("En la sesión de prueba lo que instales se guarda en la memoria "
-                                      "y se pierde al apagar. Instala Sereno en el equipo y después "
+                                      "y se pierde al apagar. Instala Marchan en el equipo y después "
                                       "añade %s desde aquí." % title)
             msg.run()
             msg.destroy()
             return
-        if subprocess.run(["sereno-extras", "--estado", key]).returncode == 0:
+        if subprocess.run(["marchan-extras", "--estado", key]).returncode == 0:
             msg = Gtk.MessageDialog(transient_for=self, message_type=Gtk.MessageType.INFO,
                                     buttons=Gtk.ButtonsType.OK, text="%s ya está instalado" % title)
             msg.format_secondary_text("Encontrarás los programas en el menú de inicio.")
@@ -296,7 +296,7 @@ class Welcome(Gtk.Window):
     def help_cards(self):
         return [
             ("help-browser", "Documentación de Debian",
-             "Sereno usa los paquetes de Debian: su documentación sirve tal cual.",
+             "Marchan usa los paquetes de Debian: su documentación sirve tal cual.",
              lambda: Gtk.show_uri_on_window(self, "https://www.debian.org/doc/", Gdk.CURRENT_TIME)),
             ("dialog-information", "Informar de un problema",
              "Cuéntanos qué ha fallado para poder arreglarlo.",
@@ -306,9 +306,9 @@ class Welcome(Gtk.Window):
 
     def appearance(self):
         box = Gtk.Box(spacing=16, halign=Gtk.Align.START)
-        for key, label, wall in (("dark", "Oscuro", "sereno-noche.jpg"),
-                                 ("light", "Claro", "sereno-dia.jpg"),
-                                 ("dusk", "Atardecer", "sereno-amanecer.jpg")):
+        for key, label, wall in (("dark", "Oscuro", "marchan-noche.jpg"),
+                                 ("light", "Claro", "marchan-dia.jpg"),
+                                 ("dusk", "Atardecer", "marchan-amanecer.jpg")):
             button = Gtk.Button()
             button.get_style_context().add_class("theme-btn")
             v = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
@@ -326,7 +326,7 @@ class Welcome(Gtk.Window):
     # --- acciones ------------------------------------------------------------------
     def on_theme(self, _button, key):
         if key == "dusk":
-            theme = dict(THEMES["dark"], wallpaper="sereno-amanecer.jpg")
+            theme = dict(THEMES["dark"], wallpaper="marchan-amanecer.jpg")
         else:
             theme = THEMES[key]
         iface = Gio.Settings.new("org.cinnamon.desktop.interface")
@@ -388,7 +388,7 @@ class InstallDialog(Gtk.Window):
         self.connect("delete-event", lambda *_: not self.finished)
 
         flags = GLib.SpawnFlags.SEARCH_PATH | GLib.SpawnFlags.DO_NOT_REAP_CHILD
-        pid, _in, out, _err = GLib.spawn_async(["pkexec", "/usr/bin/sereno-extras", key], flags=flags,
+        pid, _in, out, _err = GLib.spawn_async(["pkexec", "/usr/bin/marchan-extras", key], flags=flags,
                                                standard_output=True, standard_error=True)
         for fd in (out, _err):
             ch = GLib.IOChannel.unix_new(fd)

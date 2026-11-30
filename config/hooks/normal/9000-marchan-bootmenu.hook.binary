@@ -3,17 +3,17 @@
 set -e
 
 # GRUB (UEFI) dibuja UTF-8; isolinux (BIOS) solo CP437, así que allí sin tildes.
-SAFE_GRUB="Sereno Linux - modo seguro (gráficos básicos)"
-SAFE_ISO="Sereno Linux - modo seguro (graficos basicos)"
+SAFE_GRUB="Marchan Linux - modo seguro (gráficos básicos)"
+SAFE_ISO="Marchan Linux - modo seguro (graficos basicos)"
 
 for f in boot/grub/grub.cfg isolinux/live.cfg isolinux/menu.cfg; do
 	case "$f" in isolinux/*) SAFE="$SAFE_ISO" ;; *) SAFE="$SAFE_GRUB" ;; esac
 	[ -f "$f" ] || continue
 	sed -i \
 		-e "s/Live system (\\([a-z0-9-]*\\) fail-safe mode)/$SAFE/" \
-		-e 's/Live system (\([a-z0-9-]*\))/Iniciar Sereno Linux/' \
-		-e 's/Live system, kernel \([^ ]*\) (fail-safe mode)/Sereno Linux, kernel \1 (modo seguro)/' \
-		-e 's/Live system, kernel \([^"]*\)/Sereno Linux, kernel \1/' \
+		-e 's/Live system (\([a-z0-9-]*\))/Iniciar Marchan Linux/' \
+		-e 's/Live system, kernel \([^ ]*\) (fail-safe mode)/Marchan Linux, kernel \1 (modo seguro)/' \
+		-e 's/Live system, kernel \([^"]*\)/Marchan Linux, kernel \1/' \
 		-e "s/'Utilities\.\.\.'/'Utilidades...'/" \
 		-e 's/"UEFI Firmware Settings"/"Configuración del firmware UEFI"/' \
 		-e 's/"Verify integrity of the boot medium"/"Verificar la integridad del medio"/' \

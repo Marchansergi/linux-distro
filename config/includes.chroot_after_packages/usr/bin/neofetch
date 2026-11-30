@@ -1,0 +1,4 @@
+#!/bin/sh
+# neofetch ya no existe en Debian 13 (está abandonado). fastfetch es su sucesor
+# y muestra lo mismo; así "neofetch" sigue funcionando como siempre.
+exec fastfetch "$@"

@@ -1,12 +1,12 @@
 [Plymouth Theme]
-Name=Sereno
-Description=Pantalla de arranque de Sereno Linux (logo y animación)
+Name=Marchan
+Description=Pantalla de arranque de Marchan Linux (logo y animación)
 ModuleName=two-step
 
 [two-step]
 Font=Inter 12
 TitleFont=Inter Light 28
-ImageDir=/usr/share/plymouth/themes/sereno
+ImageDir=/usr/share/plymouth/themes/marchan
 DialogHorizontalAlignment=.5
 DialogVerticalAlignment=.45
 TitleHorizontalAlignment=.5

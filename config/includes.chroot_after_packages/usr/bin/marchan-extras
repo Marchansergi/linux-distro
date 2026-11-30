@@ -1,9 +1,9 @@
 #!/bin/sh
-# Paquetes de programas extra de Sereno Linux, instalables con un clic desde
+# Paquetes de programas extra de Marchan Linux, instalables con un clic desde
 # la Bienvenida. Necesitan Internet.
 #
-#   sereno-extras PAQUETE...     instala (pide la contraseña con pkexec)
-#   sereno-extras --estado P     sale con 0 si el paquete ya está instalado
+#   marchan-extras PAQUETE...     instala (pide la contraseña con pkexec)
+#   marchan-extras --estado P     sale con 0 si el paquete ya está instalado
 #
 # Paquetes: windows, programacion, juegos, steam
 # Las líneas "## texto" son el progreso que muestra la Bienvenida.
@@ -53,7 +53,7 @@ if [ "${1:-}" = "--estado" ]; then
 	exit $?
 fi
 
-[ $# -ge 1 ] || { echo "Uso: sereno-extras windows|programacion|juegos|steam..." >&2; exit 2; }
+[ $# -ge 1 ] || { echo "Uso: marchan-extras windows|programacion|juegos|steam..." >&2; exit 2; }
 for p in "$@"; do
 	conocido "$p" || { echo "Paquete desconocido: $p" >&2; exit 2; }
 done
@@ -96,7 +96,7 @@ if [ -n "$(echo $apt_pkgs)" ]; then
 fi
 
 if [ -n "$(echo $flat_pkgs)" ]; then
-	flatpak remote-add --system --if-not-exists flathub /usr/share/sereno/flathub.flatpakrepo || true
+	flatpak remote-add --system --if-not-exists flathub /usr/share/marchan/flathub.flatpakrepo || true
 	for f in $flat_pkgs; do
 		echo "## Descargando $f desde Flathub (puede tardar)..."
 		flatpak install --system --noninteractive -y flathub "$f" || fallo=1

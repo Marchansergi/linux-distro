@@ -1,11 +1,11 @@
 #!/bin/sh
-# Compila la ISO de Sereno Linux.
+# Compila la ISO de Marchan Linux.
 #
 #   ./build.sh            -> usa Docker si está disponible (recomendado)
 #   sudo ./build.sh --native  -> compila directamente (requiere Debian 13 con live-build)
 #   ./build.sh --clean    -> borra los restos de compilaciones anteriores
 #
-# Resultado: out/sereno-linux-13-amd64.hybrid.iso (+ .sha256)
+# Resultado: out/marchan-linux-13-amd64.hybrid.iso (+ .sha256)
 set -eu
 
 cd "$(dirname "$0")"
@@ -34,7 +34,7 @@ native() {
 	lb config
 	lb build 2>&1 | tee build.log
 
-	ISO="$(ls -1 sereno-linux-13-amd64.hybrid.iso 2>/dev/null || true)"
+	ISO="$(ls -1 marchan-linux-13-amd64.hybrid.iso 2>/dev/null || true)"
 	if [ -z "$ISO" ]; then
 		echo "Error: no se generó la ISO; revisa build.log" >&2
 		exit 1
@@ -52,8 +52,8 @@ case "${1:-}" in
 	--clean)  clean all ;;
 	"")
 		if command -v docker >/dev/null 2>&1; then
-			docker build -t sereno-builder .
-			docker run --rm --privileged -v "$ROOT":/build sereno-builder
+			docker build -t marchan-builder .
+			docker run --rm --privileged -v "$ROOT":/build marchan-builder
 		else
 			echo "Docker no está disponible. Usa: sudo ./build.sh --native (en Debian 13)" >&2
 			exit 1

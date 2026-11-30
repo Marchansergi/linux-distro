@@ -1,4 +1,4 @@
-# Sereno Linux usa solo la variante "Bibata-Modern-Classic" del cursor.
+# Marchan Linux usa solo la variante "Bibata-Modern-Classic" del cursor.
 # Las otras cinco ocupan ~140 MB; dpkg no las instala (ni ahora ni al actualizar).
 path-exclude=/usr/share/icons/Bibata-Modern-Amber/*
 path-exclude=/usr/share/icons/Bibata-Modern-Ice/*

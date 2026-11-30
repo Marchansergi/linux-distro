@@ -1,5 +1,5 @@
 #!/bin/sh
-# Configuración de live-build para Sereno Linux (basada en Debian 13 "trixie").
+# Configuración de live-build para Marchan Linux (basada en Debian 13 "trixie").
 set -e
 
 lb config noauto \
@@ -27,17 +27,17 @@ lb config noauto \
 	--uefi-secure-boot enable \
 	--initramfs live-boot \
 	--system live \
-	--iso-application "Sereno Linux" \
-	--iso-publisher "Sereno Linux" \
-	--iso-volume "SERENO_13" \
-	--image-name "sereno-linux-13" \
-	--hdd-label "SERENO" \
+	--iso-application "Marchan Linux" \
+	--iso-publisher "Marchan Linux" \
+	--iso-volume "MARCHAN_13" \
+	--image-name "marchan-linux-13" \
+	--hdd-label "MARCHAN" \
 	--checksums sha256 \
 	--compression xz \
 	--chroot-squashfs-compression-type xz \
 	--zsync false \
 	--memtest none \
 	--win32-loader false \
-	--bootappend-live "boot=live components quiet splash locales=es_ES.UTF-8 keyboard-layouts=es timezone=Europe/Madrid username=sereno hostname=sereno user-fullname=Sereno" \
-	--bootappend-live-failsafe "boot=live components memtest noapic noapm nodma nomce nosmp nosplash vga=788 nomodeset locales=es_ES.UTF-8 keyboard-layouts=es username=sereno hostname=sereno" \
+	--bootappend-live "boot=live components quiet splash locales=es_ES.UTF-8 keyboard-layouts=es timezone=Europe/Madrid username=marchan hostname=marchan user-fullname=Marchan" \
+	--bootappend-live-failsafe "boot=live components memtest noapic noapm nodma nomce nosmp nosplash vga=788 nomodeset locales=es_ES.UTF-8 keyboard-layouts=es username=marchan hostname=marchan" \
 	"${@}"

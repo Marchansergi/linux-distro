@@ -1,6 +1,6 @@
 #!/bin/sh
 # Prepara el escritorio de la sesión en vivo: crea las carpetas de usuario en
-# el idioma correcto y pone el icono "Instalar Sereno Linux" en el escritorio.
+# el idioma correcto y pone el icono "Instalar Marchan Linux" en el escritorio.
 grep -qw 'boot=live' /proc/cmdline || exit 0
 
 # En vivo no tiene sentido bloquear la pantalla (la contraseña es "live").
@@ -11,7 +11,7 @@ xdg-user-dirs-update
 DESKTOP="$(xdg-user-dir DESKTOP)"
 mkdir -p "$DESKTOP"
 SRC=/usr/share/applications/calamares-install-debian.desktop
-DST="$DESKTOP/instalar-sereno.desktop"
+DST="$DESKTOP/instalar-marchan.desktop"
 [ -f "$SRC" ] || exit 0
 cp "$SRC" "$DST"
 chmod +x "$DST"

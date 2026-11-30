@@ -1,4 +1,4 @@
-/* Presentación del instalador de Sereno Linux (Calamares, slideshow API 2) */
+/* Presentación del instalador de Marchan Linux (Calamares, slideshow API 2) */
 import QtQuick 2.0;
 import calamares.slideshow 1.0;
 
@@ -84,7 +84,7 @@ Presentation
             wrapMode: Text.WordWrap
             color: "#ffffff"
             font.pixelSize: 18
-            text: "<b>Bienvenido a Sereno Linux</b><br/><font color='#c9d6e8'>La instalación es automática y tardará unos minutos.</font>"
+            text: "<b>Bienvenido a Marchan Linux</b><br/><font color='#c9d6e8'>La instalación es automática y tardará unos minutos.</font>"
         }
     }
 

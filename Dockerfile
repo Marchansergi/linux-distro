@@ -1,4 +1,4 @@
-# Entorno de compilación reproducible para Sereno Linux.
+# Entorno de compilación reproducible para Marchan Linux.
 FROM debian:trixie
 
 RUN apt-get update \

@@ -6,28 +6,28 @@ glib-compile-schemas /usr/share/glib-2.0/schemas
 # Valores por defecto del sistema en dconf (atajos personalizados)
 dconf update
 
-# Pantalla de arranque gráfica de Sereno: reutiliza la animación del tema
-# "spinner" de Debian y añade el logo de Sereno como marca de agua.
-if [ -d /usr/share/plymouth/themes/spinner ] && [ -d /usr/share/plymouth/themes/sereno ]; then
+# Pantalla de arranque gráfica de Marchan: reutiliza la animación del tema
+# "spinner" de Debian y añade el logo de Marchan como marca de agua.
+if [ -d /usr/share/plymouth/themes/spinner ] && [ -d /usr/share/plymouth/themes/marchan ]; then
 	for f in /usr/share/plymouth/themes/spinner/*.png; do
 		b="$(basename "$f")"
 		[ "$b" = "watermark.png" ] && continue
-		cp -n "$f" /usr/share/plymouth/themes/sereno/
+		cp -n "$f" /usr/share/plymouth/themes/marchan/
 	done
 	# El hook de initramfs de Plymouth en Debian sustituye la marca de agua de
 	# cualquier tema "two-step" por este logo de Debian. Se desvía con
-	# dpkg-divert para que use el de Sereno (y siga así tras actualizar desktop-base).
+	# dpkg-divert para que use el de Marchan (y siga así tras actualizar desktop-base).
 	LOGO=/usr/share/desktop-base/debian-logos/logo-text-version-64.png
 	if [ ! -e "$LOGO.debian" ]; then
 		dpkg-divert --local --rename --divert "$LOGO.debian" --add "$LOGO"
 	fi
-	cp /usr/share/plymouth/themes/sereno/watermark.png "$LOGO"
-	plymouth-set-default-theme sereno
+	cp /usr/share/plymouth/themes/marchan/watermark.png "$LOGO"
+	plymouth-set-default-theme marchan
 fi
 
 # Repositorio Flathub (se añade sin red: la clave GPG va dentro del fichero)
 if command -v flatpak >/dev/null 2>&1; then
-	flatpak remote-add --system --if-not-exists flathub /usr/share/sereno/flathub.flatpakrepo || true
+	flatpak remote-add --system --if-not-exists flathub /usr/share/marchan/flathub.flatpakrepo || true
 fi
 
 # Iconos
@@ -40,7 +40,7 @@ if [ -f /etc/xdg/autostart/org.gnome.Software.desktop ]; then
 	echo "Hidden=true" >> /etc/xdg/autostart/org.gnome.Software.desktop
 fi
 
-# El icono del instalador lo crea sereno-live-setup (el script de Debian se
+# El icono del instalador lo crea marchan-live-setup (el script de Debian se
 # ejecuta antes de que exista ~/Escritorio y lo deja en ~/Desktop).
 if [ -f /etc/xdg/autostart/calamares-desktop-icon.desktop ]; then
 	echo "Hidden=true" >> /etc/xdg/autostart/calamares-desktop-icon.desktop

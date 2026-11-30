@@ -35,7 +35,7 @@ gnome-software-plugin-flatpak
 flatpak
 synaptic
 
-# Herramientas propias de Sereno (bienvenida y drivers)
+# Herramientas propias de Marchan (bienvenida y drivers)
 python3-gi
 gir1.2-gtk-3.0
 pciutils

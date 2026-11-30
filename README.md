@@ -1,9 +1,9 @@
-# Sereno Linux
+# Marchan Linux
 
 Distribución de escritorio basada en **Debian 13 "trixie"**, pensada para que
 cualquiera la pueda usar sin conocimientos técnicos.
 
-![Fondo de Sereno Linux](assets/sereno-noche-1080.jpg)
+![Fondo de Marchan Linux](assets/marchan-noche-1080.jpg)
 
 ## Qué incluye
 
@@ -16,7 +16,7 @@ cualquiera la pueda usar sin conocimientos técnicos.
 | Instalador | Calamares (gráfico) | Instalación en pocos clics, con cifrado de disco opcional. Funciona **sin Internet**: todo lo necesario va en la ISO |
 | Aspecto | Tema Orchis (oscuro o claro), iconos Papirus, cursor Bibata, fuente Inter, 3 fondos propios | Moderno, con esquinas redondeadas, y todo sale de los repositorios de Debian, así que se actualiza solo |
 | Bienvenida | App propia: instalar, actualizar, drivers, copias de seguridad, cambiar entre oscuro y claro | Lo que hace la pantalla de bienvenida de Linux Mint |
-| Drivers | `sereno-drivers`: detecta NVIDIA e instala el driver propietario | El equivalente sencillo al gestor de drivers de Mint/Ubuntu |
+| Drivers | `marchan-drivers`: detecta NVIDIA e instala el driver propietario | El equivalente sencillo al gestor de drivers de Mint/Ubuntu |
 | Aplicaciones | Firefox ESR, LibreOffice, VLC, visor de imágenes y de PDF, calculadora, terminal, GParted, Timeshift | Lo básico para el día a día |
 | Multimedia | FFmpeg y GStreamer completos (good, bad, ugly, libav) | Reproduce cualquier formato de vídeo y audio |
 | Tienda de aplicaciones | GNOME Software con **Flathub, Snap y Debian** + Synaptic | Las mismas aplicaciones que la tienda de Ubuntu (Snap) y que Flathub, en un solo sitio |
@@ -57,7 +57,7 @@ cualquiera la pueda usar sin conocimientos técnicos.
   Java, Node.js y SuperTuxKart suman más de 2 GB).
 - **VirtualBox**: el portapapeles compartido y las carpetas compartidas
   necesitan las *Guest Additions* de Oracle, que Debian no distribuye.
-- **Menú de GRUB del sistema instalado**: pone "Debian GNU/Linux" y no "Sereno".
+- **Menú de GRUB del sistema instalado**: pone "Debian GNU/Linux" y no "Marchan".
   Es a propósito: el GRUB firmado para Secure Boot solo busca su configuración
   en `/EFI/debian`. Si se cambiase el nombre, los equipos con Secure Boot no
   arrancarían tras la primera actualización de GRUB.
@@ -86,15 +86,15 @@ en la misma máquina virtual, incluido lo que Mint hace mejor.
 1. Descarga la ISO desde *Releases* o compílala tú (ver abajo).
 2. Grábala en un USB:
    ```sh
-   sudo dd if=sereno-linux-13-amd64.hybrid.iso of=/dev/sdX bs=4M status=progress oflag=sync
+   sudo dd if=marchan-linux-13-amd64.hybrid.iso of=/dev/sdX bs=4M status=progress oflag=sync
    ```
    (cambia `/dev/sdX` por tu USB, no por tu disco). En Windows sirven Rufus en
    **modo DD** o balenaEtcher.
 3. Arranca desde el USB. Entra directamente en el escritorio en vivo
-   (usuario `sereno`, contraseña `live`).
-4. Haz doble clic en **"Instalar Sereno Linux"** en el escritorio.
+   (usuario `marchan`, contraseña `live`).
+4. Haz doble clic en **"Instalar Marchan Linux"** en el escritorio.
 
-En el menú de arranque, **"Sereno Linux - modo seguro (gráficos básicos)"**
+En el menú de arranque, **"Marchan Linux - modo seguro (gráficos básicos)"**
 arranca con `nomodeset`. Es para cuando la pantalla se queda en negro con
 gráficas problemáticas.
 
@@ -122,7 +122,7 @@ sudo apt install live-build
 sudo ./build.sh --native
 ```
 
-La ISO queda en `out/sereno-linux-13-amd64.hybrid.iso`, junto a su `.sha256`.
+La ISO queda en `out/marchan-linux-13-amd64.hybrid.iso`, junto a su `.sha256`.
 Necesitas unos 25 GB libres y conexión a Internet. Tarda entre 20 y 60 minutos.
 
 Si subes una etiqueta `v*` a GitHub, la Action `.github/workflows/build-iso.yml`

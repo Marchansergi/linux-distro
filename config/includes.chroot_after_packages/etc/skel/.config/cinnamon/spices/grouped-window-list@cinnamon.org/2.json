@@ -1,4 +1,4 @@
 {
-    "__md5__": "sereno-defaults",
+    "__md5__": "marchan-defaults",
     "pinned-apps": {"type": "generic", "default": ["nemo.desktop", "firefox.desktop", "org.gnome.Terminal.desktop"], "value": ["firefox-esr.desktop", "nemo.desktop", "org.gnome.Software.desktop", "org.gnome.Terminal.desktop"]}
 }
