@@ -125,8 +125,16 @@ sudo ./build.sh --native
 La ISO queda en `out/marchan-linux-13-amd64.hybrid.iso`, junto a su `.sha256`.
 Necesitas unos 25 GB libres y conexión a Internet. Tarda entre 20 y 60 minutos.
 
-Si subes una etiqueta `v*` a GitHub, la Action `.github/workflows/build-iso.yml`
-compila la ISO y la publica como *release*.
+### Publicar la ISO en GitHub
+
+La Action `.github/workflows/build-iso.yml` compila la ISO en los servidores de
+GitHub y la publica como *release* (unos 45-60 minutos):
+
+- En la pestaña **Actions** > **Compilar y publicar la ISO** > **Run workflow**,
+  escribe la versión (por ejemplo `13.0`) y pulsa el botón verde.
+- O desde la terminal: `git tag v13.0 && git push origin v13.0`.
+
+El texto de la release está en `docs/RELEASE.md`.
 
 ## Estructura del proyecto
 
