@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">
+<!-- Fondos de Marchan Linux. Cinnamon lee las colecciones de esta carpeta. -->
+<wallpapers>
+  <wallpaper deleted="false"><name>Marchan · Aurora</name><filename>/usr/share/backgrounds/marchan/marchan-aurora.jpg</filename><options>zoom</options></wallpaper>
+  <wallpaper deleted="false"><name>Marchan · Código</name><filename>/usr/share/backgrounds/marchan/marchan-codigo.jpg</filename><options>zoom</options></wallpaper>
+  <wallpaper deleted="false"><name>Marchan · Neón</name><filename>/usr/share/backgrounds/marchan/marchan-neon.jpg</filename><options>zoom</options></wallpaper>
+  <wallpaper deleted="false"><name>Marchan · Claro</name><filename>/usr/share/backgrounds/marchan/marchan-claro.jpg</filename><options>zoom</options></wallpaper>
+  <wallpaper deleted="false"><name>Marchan · Mar de noche</name><filename>/usr/share/backgrounds/marchan/marchan-noche.jpg</filename><options>zoom</options></wallpaper>
+  <wallpaper deleted="false"><name>Marchan · Amanecer</name><filename>/usr/share/backgrounds/marchan/marchan-amanecer.jpg</filename><options>zoom</options></wallpaper>
+  <wallpaper deleted="false"><name>Marchan · Día</name><filename>/usr/share/backgrounds/marchan/marchan-dia.jpg</filename><options>zoom</options></wallpaper>
+</wallpapers>

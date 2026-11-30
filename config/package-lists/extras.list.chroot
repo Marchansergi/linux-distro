@@ -9,15 +9,16 @@ fonts-crosextra-caladea
 
 # Programación básica (lo pesado se instala con un clic desde la Bienvenida)
 git
-geany
+python3-venv
+python3-pip
 
-# Juegos ligeros
-aisleriot
-gnome-mines
-gnome-sudoku
-gnome-chess
-gnuchess
-quadrapassel
+# Gaming en Linux
+# GameMode: el juego pide al sistema máximo rendimiento mientras está abierto
+gamemode
+# MangoHud: FPS, temperatura y uso de CPU/GPU encima del juego
+mangohud
+# Reglas udev para mandos (Steam Controller, DualShock/DualSense, Xbox...) y cascos VR
+steam-devices
 
 # Para los atajos personalizados por defecto (dconf update)
 dconf-cli

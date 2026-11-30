@@ -5,3 +5,12 @@ path-exclude=/usr/share/icons/Bibata-Modern-Ice/*
 path-exclude=/usr/share/icons/Bibata-Original-Amber/*
 path-exclude=/usr/share/icons/Bibata-Original-Classic/*
 path-exclude=/usr/share/icons/Bibata-Original-Ice/*
+
+# Fondos de Debian y de GNOME: no se instalan ni aparecen en el selector de
+# fondos. Marchan instala los suyos (marchan.xml no viene de ningún paquete,
+# así que esta regla no le afecta).
+path-exclude=/usr/share/gnome-background-properties/*
+path-exclude=/usr/share/backgrounds/gnome/*
+
+# Buscador "paquetes de Debian" que Debian añade a Firefox
+path-exclude=/usr/lib/firefox-esr/distribution/searchplugins/common/debsearch.xml

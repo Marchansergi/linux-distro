@@ -33,7 +33,6 @@ timeshift
 gnome-software
 gnome-software-plugin-flatpak
 flatpak
-synaptic
 
 # Herramientas propias de Marchan (bienvenida y drivers)
 python3-gi

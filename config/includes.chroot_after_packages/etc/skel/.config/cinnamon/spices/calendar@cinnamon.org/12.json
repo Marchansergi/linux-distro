@@ -1,0 +1,6 @@
+{
+    "__md5__": "marchan-defaults",
+    "use-custom-format": { "value": true },
+    "custom-format": { "value": "%a %e %b   %H:%M" },
+    "custom-tooltip-format": { "value": "%A, %e de %B de %Y" }
+}

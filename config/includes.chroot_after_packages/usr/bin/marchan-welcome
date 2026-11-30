@@ -19,11 +19,11 @@ LIVE = "boot=live" in open("/proc/cmdline").read().split() or os.path.isdir("/ru
 THEMES = {
     "dark": {
         "gtk": "Orchis-Dark", "icons": "Papirus-Dark", "scheme": "prefer-dark",
-        "wallpaper": "marchan-noche.jpg",
+        "wallpaper": "marchan-aurora.jpg",
     },
     "light": {
         "gtk": "Orchis-Light", "icons": "Papirus-Light", "scheme": "prefer-light",
-        "wallpaper": "marchan-dia.jpg",
+        "wallpaper": "marchan-claro.jpg",
     },
 }
 
@@ -96,12 +96,16 @@ class Welcome(Gtk.Window):
 
         body.pack_start(self.section("Primeros pasos"), False, False, 0)
         body.pack_start(self.cards(self.first_steps()), False, False, 0)
-        body.pack_start(self.section("Añadir más programas"), False, False, 0)
-        body.pack_start(self.cards(self.extra_cards()), False, False, 0)
-        body.pack_start(self.section("¿Vienes de Windows?"), False, False, 0)
-        body.pack_start(self.windows_box(), False, False, 0)
+        body.pack_start(self.section("Para programar"), False, False, 0)
+        body.pack_start(self.cards(self.dev_cards()), False, False, 0)
+        body.pack_start(self.section("Para jugar"), False, False, 0)
+        body.pack_start(self.cards(self.gamer_cards()), False, False, 0)
         body.pack_start(self.section("Apariencia"), False, False, 0)
         body.pack_start(self.appearance(), False, False, 0)
+        windows = Gtk.Expander()
+        windows.set_label_widget(self.section("¿Vienes de Windows?"))
+        windows.add(self.windows_box())
+        body.pack_start(windows, False, False, 0)
         body.pack_start(self.section("Ayuda"), False, False, 0)
         body.pack_start(self.cards(self.help_cards()), False, False, 0)
 
@@ -216,26 +220,39 @@ class Welcome(Gtk.Window):
         return items
 
     # --- paquetes extra -------------------------------------------------------------
-    PACKS = [
-        ("windows", "wine", "Programas de Windows",
-         "Instala Bottles para ejecutar muchos programas .exe de Windows (unos 3 GB)."),
-        ("programacion", "applications-development", "Herramientas de programación",
-         "Visual Studio Code, compiladores C/C++, Python, Node.js y Java (unos 2 GB)."),
-        ("juegos", "applications-games", "Juegos libres",
-         "SuperTuxKart, SuperTux, Luanti (tipo Minecraft), Pingus y Frozen Bubble (unos 800 MB)."),
-        ("steam", "steam", "Steam",
-         "La tienda de juegos de Valve. Con Proton funcionan muchos juegos de Windows (1,5 GB)."),
-    ]
+    def pack_card(self, key, icon, title, desc):
+        if not Gtk.IconTheme.get_default().has_icon(icon):
+            icon = "package-x-generic"
+        done = subprocess.run(["marchan-extras", "--estado", key]).returncode == 0
+        return (icon, title, desc, lambda: self.install_pack(key, title), "✓ Instalado" if done else None)
 
-    def extra_cards(self):
-        items = []
-        for key, icon, title, desc in self.PACKS:
-            if not Gtk.IconTheme.get_default().has_icon(icon):
-                icon = "package-x-generic"
-            done = subprocess.run(["marchan-extras", "--estado", key]).returncode == 0
-            items.append((icon, title, desc, lambda k=key, t=title: self.install_pack(k, t),
-                          "✓ Instalado" if done else None))
-        return items
+    def link(self, url):
+        return lambda: Gtk.show_uri_on_window(self, url, Gdk.CURRENT_TIME)
+
+    def dev_cards(self):
+        return [
+            self.pack_card("programacion", "applications-development", "Herramientas de programación",
+                           "Visual Studio Code oficial, gcc/g++, gdb, cmake, Python, Node.js, Java, "
+                           "Podman y Distrobox (unos 2 GB)."),
+            ("utilities-terminal", "Terminal",
+             "git, Python (venv y pip) y fastfetch ya vienen instalados. Ctrl+Alt+T la abre.",
+             lambda: run("gnome-terminal")),
+        ]
+
+    def gamer_cards(self):
+        return [
+            self.pack_card("gaming", "steam", "Gaming",
+                           "Steam con Proton, Heroic (Epic y GOG), Lutris y ProtonUp-Qt (unos 3 GB)."),
+            self.pack_card("juegos", "applications-games", "Juegos libres nativos",
+                           "SuperTuxKart, SuperTux, Luanti (tipo Minecraft), Pingus y Frozen Bubble "
+                           "(unos 800 MB)."),
+            ("dialog-question", "¿Funciona mi juego?",
+             "Antes de comprar, mira en ProtonDB cómo va cada juego de Steam en Linux.",
+             self.link("https://www.protondb.com/")),
+            ("security-medium", "Juegos con antitrampas",
+             "Valorant, Fortnite o LoL no funcionan en Linux. Aquí ves cuáles sí y cuáles no.",
+             self.link("https://areweanticheatyet.com/")),
+        ]
 
     def install_pack(self, key, title):
         if LIVE:
@@ -266,7 +283,7 @@ class Welcome(Gtk.Window):
         ("Bloc de notas", "Editor de texto"),
         ("Fotos / Reproductor", "Visor de imágenes y VLC"),
         ("Paint / Photoshop", "Pinta, Krita o GIMP (desde la Tienda)"),
-        ("Programas .exe", "Bottles (botón «Programas de Windows» de arriba)"),
+        ("Programas .exe", "Bottles (botón de abajo)"),
         ("Restaurar sistema", "Timeshift (copias de seguridad)"),
         ("Bloquear el equipo (Win+L)", "Igual: Win+L"),
     ]
@@ -274,7 +291,7 @@ class Welcome(Gtk.Window):
     def windows_box(self):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         intro = Gtk.Label(xalign=0, wrap=True)
-        intro.set_text("El menú de inicio está abajo a la izquierda (o tecla Windows) y la barra "
+        intro.set_text("El menú de inicio está en el centro de la barra (o tecla Windows) y la barra "
                        "de tareas funciona igual. Esto es lo que sustituye a cada programa:")
         box.pack_start(intro, False, False, 0)
         grid = Gtk.Grid(column_spacing=24, row_spacing=6)
@@ -291,6 +308,10 @@ class Welcome(Gtk.Window):
                         "antitrampas y programas como Adobe o Microsoft Office completo suelen fallar. "
                         "Casi siempre hay una alternativa en la Tienda.</small>")
         box.pack_start(note, False, False, 0)
+        box.pack_start(self.cards([self.pack_card(
+            "windows", "wine", "Programas de Windows",
+            "Instala Bottles para ejecutar muchos programas .exe de Windows (unos 3 GB).")]), False, False, 0)
+        box.set_margin_top(8)
         return box
 
     def help_cards(self):
@@ -306,29 +327,27 @@ class Welcome(Gtk.Window):
 
     def appearance(self):
         box = Gtk.Box(spacing=16, halign=Gtk.Align.START)
-        for key, label, wall in (("dark", "Oscuro", "marchan-noche.jpg"),
-                                 ("light", "Claro", "marchan-dia.jpg"),
-                                 ("dusk", "Atardecer", "marchan-amanecer.jpg")):
+        for key, label, wall in (("dark", "Aurora", "marchan-aurora.jpg"),
+                                 ("dark", "Código", "marchan-codigo.jpg"),
+                                 ("dark", "Neón", "marchan-neon.jpg"),
+                                 ("light", "Claro", "marchan-claro.jpg")):
             button = Gtk.Button()
             button.get_style_context().add_class("theme-btn")
             v = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
             try:
-                pix = GdkPixbuf.Pixbuf.new_from_file_at_scale(os.path.join(BG_DIR, wall), 200, 112, False)
+                pix = GdkPixbuf.Pixbuf.new_from_file_at_scale(os.path.join(BG_DIR, wall), 168, 95, False)
                 v.pack_start(Gtk.Image.new_from_pixbuf(pix), False, False, 0)
             except GLib.Error:
                 pass
             v.pack_start(Gtk.Label(label=label), False, False, 0)
             button.add(v)
-            button.connect("clicked", self.on_theme, key)
+            button.connect("clicked", self.on_theme, key, wall)
             box.pack_start(button, False, False, 0)
         return box
 
     # --- acciones ------------------------------------------------------------------
-    def on_theme(self, _button, key):
-        if key == "dusk":
-            theme = dict(THEMES["dark"], wallpaper="marchan-amanecer.jpg")
-        else:
-            theme = THEMES[key]
+    def on_theme(self, _button, key, wall):
+        theme = dict(THEMES[key], wallpaper=wall)
         iface = Gio.Settings.new("org.cinnamon.desktop.interface")
         iface.set_string("gtk-theme", theme["gtk"])
         iface.set_string("icon-theme", theme["icons"])
