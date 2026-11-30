@@ -161,6 +161,8 @@ class Welcome(Gtk.Window):
         button.set_relief(Gtk.ReliefStyle.NORMAL)
         button.get_style_context().add_class("card")
         box = Gtk.Box(spacing=12)
+        if not Gtk.IconTheme.get_default().has_icon(icon):
+            icon = "dialog-information"
         image = Gtk.Image.new_from_icon_name(icon, Gtk.IconSize.DIALOG)
         image.set_pixel_size(40)
         box.pack_start(image, False, False, 0)
