@@ -1,6 +1,6 @@
 # Marchan Linux
 
-Distribución de escritorio basada en **Debian 13 "trixie"**, pensada para que
+Distribución de escritorio basada en *Debian 13 "trixie"*, pensada para que
 cualquiera la pueda usar sin conocimientos técnicos.
 
 ![Fondo de Marchan Linux](assets/marchan-noche-1080.jpg)
