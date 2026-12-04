@@ -77,10 +77,10 @@ en la misma máquina virtual, incluido lo que Mint hace mejor.
 
 ## Requisitos
 
-- CPU x86-64 de 64 bits
-- 2 GB de RAM (recomendado 4 GB)
-- 20 GB de disco
-- USB de 4 GB o más para la imagen
+- CPU de arquitectura x86-64 de 64 bits
+- 2 GB de RAM (recomendado 4 GB para mejor rendimiento)
+- 20 GB de disco recomendado para uso diario (80GB)
+- USB de 4 GB o más para la imagen para mas seguridad pero el espacio minimo es menor.
 
 ## Probar e instalar
 
