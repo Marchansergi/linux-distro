@@ -146,7 +146,7 @@ config/package-lists/             paquetes del sistema
   installer-*.list.binary         van al repositorio interno de la ISO (GRUB, shim…)
                                   para que el instalador funcione sin Internet
 config/includes.chroot_after_packages/
-                                  ficheros que se copian tal cual al sistema
+                                  ficheros que quedan copiados tal cual al sistema
                                   (tema, fondo, LightDM, Calamares, zram…)
 config/hooks/normal/              scripts que se ejecutan durante la compilación
 config/bootloaders/               imágenes del menú de arranque
